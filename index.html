@@ -235,6 +235,92 @@
 
   .btn-copy:hover { background: var(--primary); color: white; }
 
+  /* AI Agent Charge Calculator Box */
+  .ai-agent-box {
+    background: linear-gradient(135deg, #f0f7ff 0%, #e6f0fa 100%);
+    border: 2px solid #b8daff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.08);
+  }
+
+  .ai-agent-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 14px;
+  }
+
+  .ai-step-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #4a6278;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .ai-pill-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .ai-pill-btn {
+    padding: 10px 16px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .ai-pill-btn:hover {
+    border-color: var(--primary);
+    background: #f8fafc;
+  }
+
+  .ai-pill-btn.selected {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+  }
+
+  .ai-result-panel {
+    background: #ffffff;
+    border-left: 5px solid var(--normal-color);
+    border-radius: 8px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-top: 10px;
+  }
+
+  .ai-charge-amount {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--primary-dark);
+    margin: 4px 0 8px 0;
+  }
+
+  .ai-pitch-box {
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
   /* Utilities & Tables */
   .rule { background: #fff9db; border-left: 4px solid #f1c40f; padding: 12px; font-weight: bold; margin-bottom: 15px; border-radius: 4px; }
   .note { background: #eef6ff; padding: 12px; margin-top: 12px; border-left: 4px solid var(--charger-color); border-radius: 4px; }
@@ -504,6 +590,7 @@
         <div class="tab" onclick="openTab(event,'errors')">Error Codes</div>
         <div class="tab" onclick="openTab(event,'welcome')">Welcome Call Script</div>
         <div class="tab" onclick="openTab(event,'charges')">Service & Charges</div>
+        <div class="tab" onclick="openTab(event,'baas-mandatory')">Baas-mandatory charges</div>
         <div class="tab" onclick="openTab(event,'maas-charges-tab')">MaaS Charges</div>
         <div class="tab" onclick="openTab(event,'smp')">SMP Plan</div>
       </div>
@@ -889,6 +976,113 @@
       </div>
     </div>
 
+    <!-- BAAS MANDATORY CHARGES (INTERACTIVE AI CHARGE ASSISTANT + REFERENCE) -->
+    <div id="baas-mandatory" class="tab-content">
+      <h2>🤖 BaaS Charges – AI Agent Charge Assistant</h2>
+      <p>Select the rider's <b>Plan / Tenure</b> and <b>Issue / Service</b> below to automatically calculate mandatory charges and generate the call explanation.</p>
+
+      <!-- AI CHARGE ASSISTANT WIDGET -->
+      <div class="ai-agent-box">
+        <div class="ai-agent-header">
+          <span>⚡ Smart Charge Calculator</span>
+        </div>
+
+        <!-- Step 1: Plan / Tenure Selection -->
+        <span class="ai-step-label">1. Select Plan / Tenure Status:</span>
+        <div class="ai-pill-group" id="ai-plan-group">
+          <button class="ai-pill-btn selected" onclick="selectAiPlan('rental', this)">BaaS Rental</button>
+          <button class="ai-pill-btn" onclick="selectAiPlan('in_tenure', this)">SPP In-Tenure</button>
+          <button class="ai-pill-btn" onclick="selectAiPlan('out_tenure', this)">SPP Out-of-Tenure</button>
+        </div>
+
+        <!-- Step 2: Issue / Service Selection -->
+        <span class="ai-step-label">2. Select Issue / Replacement Type:</span>
+        <div class="ai-pill-group" id="ai-issue-group">
+          <button class="ai-pill-btn selected" onclick="selectAiIssue('battery_rep', this)">🔋 Battery Issue / Replacement</button>
+          <button class="ai-pill-btn" onclick="selectAiIssue('charger_rep', this)">🔌 Charger Issue / Replacement</button>
+          <button class="ai-pill-btn" onclick="selectAiIssue('visit_1', this)">1️⃣ Pehli Visit (Har Month)</button>
+          <button class="ai-pill-btn" onclick="selectAiIssue('visit_2', this)">2️⃣ Doosri Visit Se</button>
+          <button class="ai-pill-btn" onclick="selectAiIssue('adapter_dmg', this)">⚡ Charger Adapter Damage</button>
+          <button class="ai-pill-btn" onclick="selectAiIssue('meter_rep', this)">📊 Meter Replacement</button>
+          <button class="ai-pill-btn" onclick="selectAiIssue('harness_rep', this)">🧵 Wiring Harness Replacement</button>
+        </div>
+
+        <!-- Dynamic Output Panel -->
+        <div class="ai-result-panel" id="ai-result-panel">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <h3>📋 Complete BaaS Charges Reference Table</h3>
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Charges</th>
+            <th>BaaS Rental</th>
+            <th>SPP In-Tenure</th>
+            <th>SPP Out-of-Tenure</th>
+          </tr>
+        </thead>
+        <tbody id="mandatory-charges-tbody">
+          <tr data-issue="visit_1">
+            <td>Pehli visit (har month)</td>
+            <td>Free</td>
+            <td>Free</td>
+            <td>₹50</td>
+          </tr>
+          <tr data-issue="visit_2">
+            <td>Doosri visit se</td>
+            <td>₹50</td>
+            <td>₹50</td>
+            <td>₹50</td>
+          </tr>
+          <tr data-issue="battery_rep">
+            <td>Battery replacement</td>
+            <td>₹100</td>
+            <td>₹100</td>
+            <td>₹400</td>
+          </tr>
+          <tr data-issue="charger_rep">
+            <td>Charger replacement</td>
+            <td>₹50</td>
+            <td>₹50</td>
+            <td>₹150</td>
+          </tr>
+          <tr data-issue="adapter_dmg">
+            <td>Charger adapter damage</td>
+            <td>₹250</td>
+            <td>₹250</td>
+            <td>₹250</td>
+          </tr>
+          <tr data-issue="meter_rep">
+            <td>Meter replacement</td>
+            <td>₹250</td>
+            <td>₹250</td>
+            <td>₹250</td>
+          </tr>
+          <tr data-issue="harness_rep">
+            <td>Wiring harness replacement</td>
+            <td>₹450</td>
+            <td>₹450</td>
+            <td>₹450</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="rule">
+        <b>Important Points for Agents:</b><br>
+        1. Rental and SPP In-Tenure: Har month 1 visit free hai.<br>
+        2. Doosri visit se ₹50 charge lagega.<br>
+        3. SPP Out-of-Tenure: Har visit ka ₹50 charge lagega.<br>
+        4. Battery replacement aur charger replacement ke charges plan ke according lagenge.<br>
+        5. Rider ko charges batane se pehle uska plan aur tenure zaroor check karein.
+      </div>
+
+      <div class="alert-box">
+        <b>Note:</b> Bina approval ke kisi bhi charge ko waive ya free replacement commit na karein.
+      </div>
+    </div>
+
     <!-- MAAS CHARGES TAB -->
     <div id="maas-charges-tab" class="tab-content">
       <h2>🛵 MaaS Spare Parts & Service Charges</h2>
@@ -1100,6 +1294,112 @@
 
 // PUBLIC WEB APP URL FOR GOOGLE SHEET LOGGING
 const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwl544hekzgiXqeGDhywa6uP0etJ4kVZFyX57AiAfpi5_bqg9Gcz-hsaS330ihkPpAm/exec";
+
+// ================= AI BAAS MANDATORY CHARGE CALCULATOR ENGINE =================
+let selectedAiPlan = 'rental';
+let selectedAiIssue = 'battery_rep';
+
+const baasChargeMatrix = {
+  visit_1: {
+    label: "Pehli Visit (Har Month)",
+    rental: { price: "Free (₹0)", visitNote: "Rental plan me har month 1st visit free hai.", pitch: "Sir, aapke BaaS Rental plan ke under is mahine ki pehli visit bilkul Free hai." },
+    in_tenure: { price: "Free (₹0)", visitNote: "SPP In-Tenure me har month 1st visit free hai.", pitch: "Sir, aapka SPP plan abhi In-Tenure hai, isliye is mahine ki pehli visit bilkul Free hai." },
+    out_tenure: { price: "₹50", visitNote: "SPP Out-of-Tenure me har visit ka ₹50 charge lagta hai.", pitch: "Sir, aapka SPP tenure complete ho chuka hai (Out-of-Tenure), isliye visit ka mandatory ₹50 charge lagega." }
+  },
+  visit_2: {
+    label: "Doosri Visit Se (2nd+ Visit in Month)",
+    rental: { price: "₹50", visitNote: "1st visit ke baad har extra visit par ₹50 lagega.", pitch: "Sir, is mahine aapki pehli free visit ho chuki hai, ab doosri visit se ₹50 service charge lagega." },
+    in_tenure: { price: "₹50", visitNote: "1st visit ke baad har extra visit par ₹50 lagega.", pitch: "Sir, is mahine ki 1 free visit ke baad ab doosri visit se ₹50 charge lagega." },
+    out_tenure: { price: "₹50", visitNote: "SPP Out-of-Tenure me har visit ka ₹50 charge lagta hai.", pitch: "Sir, SPP Out-of-Tenure hone ke kaaran har visit ka ₹50 charge applicable hai." }
+  },
+  battery_rep: {
+    label: "Battery Replacement",
+    rental: { price: "₹100", visitNote: "Plus visit charge (1st visit of month Free, 2nd visit se ₹50).", pitch: "Sir, BaaS Rental plan mein Battery replacement ka charge ₹100 hai. (Agar is mahine ki pehli visit hai toh visit free rahegi, warna ₹50 visit charge alag se lagega)." },
+    in_tenure: { price: "₹100", visitNote: "Plus visit charge (1st visit of month Free, 2nd visit se ₹50).", pitch: "Sir, aapka plan SPP In-Tenure hai, isliye Battery replacement ka charge ₹100 lagega. (Is mahine ki pehli visit free hai, doosri visit se ₹50 lagega)." },
+    out_tenure: { price: "₹400", visitNote: "Plus ₹50 visit charge (Out-of-Tenure me har visit ₹50 hai).", pitch: "Sir, aapka SPP Out-of-Tenure hai, isliye agr apko temporary battery chaiye toh charge ₹400 hai, aur saath mein ₹50 visit charge lagega. Lekin agr aap 2-4 din intezar krke wahi battery waps lenge toh charge nahi lgega" }
+  },
+  charger_rep: {
+    label: "Charger Replacement",
+    rental: { price: "₹50", visitNote: "Plus visit charge (1st visit of month Free, 2nd visit se ₹50).", pitch: "Sir, BaaS Rental plan mein Charger replacement ka charge ₹50 hai. (Is mahine ki pehli visit free hai, doosri visit se ₹50 visit charge lagega)." },
+    in_tenure: { price: "₹50", visitNote: "Plus visit charge (1st visit of month Free, 2nd visit se ₹50).", pitch: "Sir, aapka plan SPP In-Tenure hai, isliye Charger replacement ka charge ₹50 lagega. (Is mahine ki pehli visit free hai, doosri visit se ₹50 lagega)." },
+    out_tenure: { price: "₹150", visitNote: "Plus ₹50 visit charge (Out-of-Tenure me har visit ₹50 hai).", pitch: "Sir, aapka SPP Out-of-Tenure hai, isliye Charger replacement ka mandatory charge ₹150 hai, aur saath mein ₹50 visit charge lagega." }
+  },
+  adapter_dmg: {
+    label: "Charger Adapter Damage",
+    rental: { price: "₹250", visitNote: "Flat ₹250 across all plans (+ applicable visit charge).", pitch: "Sir, Charger adapter damage hone par replacement ka mandatory charge ₹250 lagega." },
+    in_tenure: { price: "₹250", visitNote: "Flat ₹250 across all plans (+ applicable visit charge).", pitch: "Sir, Charger adapter damage hone par replacement ka mandatory charge ₹250 lagega." },
+    out_tenure: { price: "₹250", visitNote: "Flat ₹250 across all plans (+ ₹50 visit charge).", pitch: "Sir, Charger adapter damage hone par replacement ka ₹250 charge aur ₹50 visit charge lagega." }
+  },
+  meter_rep: {
+    label: "Meter Replacement",
+    rental: { price: "₹250", visitNote: "Flat ₹250 across all plans (+ applicable visit charge).", pitch: "Sir, Meter replacement ka mandatory charge ₹250 lagega." },
+    in_tenure: { price: "₹250", visitNote: "Flat ₹250 across all plans (+ applicable visit charge).", pitch: "Sir, Meter replacement ka mandatory charge ₹250 lagega." },
+    out_tenure: { price: "₹250", visitNote: "Flat ₹250 across all plans (+ ₹50 visit charge).", pitch: "Sir, Meter replacement ka ₹250 charge aur ₹50 visit charge lagega." }
+  },
+  harness_rep: {
+    label: "Wiring Harness Replacement",
+    rental: { price: "₹450", visitNote: "Flat ₹450 across all plans (+ applicable visit charge).", pitch: "Sir, Wiring harness replacement ka mandatory charge ₹450 lagega." },
+    in_tenure: { price: "₹450", visitNote: "Flat ₹450 across all plans (+ applicable visit charge).", pitch: "Sir, Wiring harness replacement ka mandatory charge ₹450 lagega." },
+    out_tenure: { price: "₹450", visitNote: "Flat ₹450 across all plans (+ ₹50 visit charge).", pitch: "Sir, Wiring harness replacement ka ₹450 charge aur ₹50 visit charge lagega." }
+  }
+};
+
+const planLabels = {
+  rental: "BaaS Rental",
+  in_tenure: "SPP In-Tenure",
+  out_tenure: "SPP Out-of-Tenure"
+};
+
+function selectAiPlan(plan, btn) {
+  selectedAiPlan = plan;
+  document.querySelectorAll('#ai-plan-group .ai-pill-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  updateAiChargeAssistant();
+}
+
+function selectAiIssue(issue, btn) {
+  selectedAiIssue = issue;
+  document.querySelectorAll('#ai-issue-group .ai-pill-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  updateAiChargeAssistant();
+}
+
+function updateAiChargeAssistant() {
+  const issueObj = baasChargeMatrix[selectedAiIssue];
+  const data = issueObj[selectedAiPlan];
+  const panel = document.getElementById('ai-result-panel');
+
+  // Highlight matching row in reference table
+  document.querySelectorAll('#mandatory-charges-tbody tr').forEach(row => {
+    row.classList.remove('highlight-row');
+    if (row.getAttribute('data-issue') === selectedAiIssue) {
+      row.classList.add('highlight-row');
+    }
+  });
+
+  panel.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+      <div>
+        <span style="font-size:12px; font-weight:700; color:#64748b; text-transform:uppercase;">
+          ${planLabels[selectedAiPlan]} ➔ ${issueObj.label}
+        </span>
+        <div class="ai-charge-amount">${data.price}</div>
+        <div style="font-size:13px; color:#334155; font-weight:600;">ℹ️ ${data.visitNote}</div>
+      </div>
+      <button class="btn-copy" style="margin-top:0;" onclick="copyAiPitch()">📋 Copy Rider Script</button>
+    </div>
+    <div class="ai-pitch-box" id="ai-generated-pitch">
+      <b>🗣️ Rider Explanation Script:</b><br>
+      "${data.pitch}"
+    </div>
+  `;
+}
+
+function copyAiPitch() {
+  const pitchEl = document.getElementById('ai-generated-pitch');
+  const text = pitchEl.innerText.replace("🗣️ Rider Explanation Script:", "").trim();
+  copyToClipboard(text);
+}
 
 // --- MAAS CHARGES DATA ---
 const maasChargesData = [
@@ -2002,6 +2302,7 @@ function resetMaaSFilters() {
 window.onload = function() {
   renderMaaS();
   renderMaasCharges();
+  updateAiChargeAssistant();
 };
 </script>
 
