@@ -991,8 +991,8 @@
         <span class="ai-step-label">1. Select Plan / Tenure Status:</span>
         <div class="ai-pill-group" id="ai-plan-group">
           <button class="ai-pill-btn selected" onclick="selectAiPlan('rental', this)">BaaS Rental</button>
-          <button class="ai-pill-btn" onclick="selectAiPlan('in_tenure', this)">SPP In-Tenure</button>
-          <button class="ai-pill-btn" onclick="selectAiPlan('out_tenure', this)">SPP Out-of-Tenure</button>
+          <button class="ai-pill-btn" onclick="selectAiPlan('in_tenure', this)">LTO In-Tenure</button>
+          <button class="ai-pill-btn" onclick="selectAiPlan('out_tenure', this)">LTO Out-of-Tenure</button>
         </div>
 
         <!-- Step 2: Issue / Service Selection -->
@@ -1019,8 +1019,8 @@
           <tr>
             <th>Charges</th>
             <th>BaaS Rental</th>
-            <th>SPP In-Tenure</th>
-            <th>SPP Out-of-Tenure</th>
+            <th>LTO In-Tenure</th>
+            <th>LTO Out-of-Tenure</th>
           </tr>
         </thead>
         <tbody id="mandatory-charges-tbody">
@@ -1071,9 +1071,9 @@
 
       <div class="rule">
         <b>Important Points for Agents:</b><br>
-        1. Rental and SPP In-Tenure: Har month 1 visit free hai.<br>
+        1. Rental and LTO In-Tenure: Har month 1 visit free hai.<br>
         2. Doosri visit se ₹50 charge lagega.<br>
-        3. SPP Out-of-Tenure: Har visit ka ₹50 charge lagega.<br>
+        3. LTO Out-of-Tenure: Har visit ka ₹50 charge lagega.<br>
         4. Battery replacement aur charger replacement ke charges plan ke according lagenge.<br>
         5. Rider ko charges batane se pehle uska plan aur tenure zaroor check karein.
       </div>
@@ -1303,26 +1303,26 @@ const baasChargeMatrix = {
   visit_1: {
     label: "Pehli Visit (Har Month)",
     rental: { price: "Free (₹0)", visitNote: "Rental plan me har month 1st visit free hai.", pitch: "Sir, aapke BaaS Rental plan ke under is mahine ki pehli visit bilkul Free hai." },
-    in_tenure: { price: "Free (₹0)", visitNote: "SPP In-Tenure me har month 1st visit free hai.", pitch: "Sir, aapka SPP plan abhi In-Tenure hai, isliye is mahine ki pehli visit bilkul Free hai." },
-    out_tenure: { price: "₹50", visitNote: "SPP Out-of-Tenure me har visit ka ₹50 charge lagta hai.", pitch: "Sir, aapka SPP tenure complete ho chuka hai (Out-of-Tenure), isliye visit ka mandatory ₹50 charge lagega." }
+    in_tenure: { price: "Free (₹0)", visitNote: "LTO In-Tenure me har month 1st visit free hai.", pitch: "Sir, aapka LTO plan abhi In-Tenure hai, isliye is mahine ki pehli visit bilkul Free hai." },
+    out_tenure: { price: "₹50", visitNote: "LTO Out-of-Tenure me har visit ka ₹50 charge lagta hai.", pitch: "Sir, aapka LTO tenure complete ho chuka hai (Out-of-Tenure), isliye visit ka mandatory ₹50 charge lagega." }
   },
   visit_2: {
     label: "Doosri Visit Se (2nd+ Visit in Month)",
     rental: { price: "₹50", visitNote: "1st visit ke baad har extra visit par ₹50 lagega.", pitch: "Sir, is mahine aapki pehli free visit ho chuki hai, ab doosri visit se ₹50 service charge lagega." },
     in_tenure: { price: "₹50", visitNote: "1st visit ke baad har extra visit par ₹50 lagega.", pitch: "Sir, is mahine ki 1 free visit ke baad ab doosri visit se ₹50 charge lagega." },
-    out_tenure: { price: "₹50", visitNote: "SPP Out-of-Tenure me har visit ka ₹50 charge lagta hai.", pitch: "Sir, SPP Out-of-Tenure hone ke kaaran har visit ka ₹50 charge applicable hai." }
+    out_tenure: { price: "₹50", visitNote: "LTO Out-of-Tenure me har visit ka ₹50 charge lagta hai.", pitch: "Sir, LTO Out-of-Tenure hone ke kaaran har visit ka ₹50 charge applicable hai." }
   },
   battery_rep: {
     label: "Battery Replacement",
     rental: { price: "₹100", visitNote: "Plus visit charge (1st visit of month Free, 2nd visit se ₹50).", pitch: "Sir, BaaS Rental plan mein Battery replacement ka charge ₹100 hai. (Agar is mahine ki pehli visit hai toh visit free rahegi, warna ₹50 visit charge alag se lagega)." },
-    in_tenure: { price: "₹100", visitNote: "Plus visit charge (1st visit of month Free, 2nd visit se ₹50).", pitch: "Sir, aapka plan SPP In-Tenure hai, isliye Battery replacement ka charge ₹100 lagega. (Is mahine ki pehli visit free hai, doosri visit se ₹50 lagega)." },
-    out_tenure: { price: "₹400", visitNote: "Plus ₹50 visit charge (Out-of-Tenure me har visit ₹50 hai).", pitch: "Sir, aapka SPP Out-of-Tenure hai, isliye agr apko temporary battery chaiye toh charge ₹400 hai, aur saath mein ₹50 visit charge lagega. Lekin agr aap 2-4 din intezar krke wahi battery waps lenge toh charge nahi lgega" }
+    in_tenure: { price: "₹100", visitNote: "Plus visit charge (1st visit of month Free, 2nd visit se ₹50).", pitch: "Sir, aapka plan LTO In-Tenure hai, isliye Battery replacement ka charge ₹100 lagega. (Is mahine ki pehli visit free hai, doosri visit se ₹50 lagega)." },
+    out_tenure: { price: "₹400", visitNote: "Plus ₹50 visit charge (Out-of-Tenure me har visit ₹50 hai).", pitch: "Sir, aapka LTO Out-of-Tenure hai, isliye agr apko temporary battery chaiye toh charge ₹400 hai, aur saath mein ₹50 visit charge lagega. Lekin agr aap 2-4 din intezar krke wahi battery waps lenge toh charge nahi lgega" }
   },
   charger_rep: {
     label: "Charger Replacement",
     rental: { price: "₹50", visitNote: "Plus visit charge (1st visit of month Free, 2nd visit se ₹50).", pitch: "Sir, BaaS Rental plan mein Charger replacement ka charge ₹50 hai. (Is mahine ki pehli visit free hai, doosri visit se ₹50 visit charge lagega)." },
-    in_tenure: { price: "₹50", visitNote: "Plus visit charge (1st visit of month Free, 2nd visit se ₹50).", pitch: "Sir, aapka plan SPP In-Tenure hai, isliye Charger replacement ka charge ₹50 lagega. (Is mahine ki pehli visit free hai, doosri visit se ₹50 lagega)." },
-    out_tenure: { price: "₹150", visitNote: "Plus ₹50 visit charge (Out-of-Tenure me har visit ₹50 hai).", pitch: "Sir, aapka SPP Out-of-Tenure hai, isliye Charger replacement ka mandatory charge ₹150 hai, aur saath mein ₹50 visit charge lagega." }
+    in_tenure: { price: "₹50", visitNote: "Plus visit charge (1st visit of month Free, 2nd visit se ₹50).", pitch: "Sir, aapka plan LTO In-Tenure hai, isliye Charger replacement ka charge ₹50 lagega. (Is mahine ki pehli visit free hai, doosri visit se ₹50 lagega)." },
+    out_tenure: { price: "₹150", visitNote: "Plus ₹50 visit charge (Out-of-Tenure me har visit ₹50 hai).", pitch: "Sir, aapka LTO Out-of-Tenure hai, isliye Charger replacement ka mandatory charge ₹150 hai, aur saath mein ₹50 visit charge lagega." }
   },
   adapter_dmg: {
     label: "Charger Adapter Damage",
@@ -1346,8 +1346,8 @@ const baasChargeMatrix = {
 
 const planLabels = {
   rental: "BaaS Rental",
-  in_tenure: "SPP In-Tenure",
-  out_tenure: "SPP Out-of-Tenure"
+  in_tenure: "LTO In-Tenure",
+  out_tenure: "LTO Out-of-Tenure"
 };
 
 function selectAiPlan(plan, btn) {
