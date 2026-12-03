@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Unified Remote Diagnostic Handbook (BaaS & MaaS)</title>
+<title>BaaS Remote Diagnostic Handbook</title>
 <style>
   :root {
     --primary: #0066cc;
@@ -41,42 +41,6 @@
     padding: 20px; 
   }
 
-  /* Main Top Header Navigation */
-  .main-nav {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    background: #1a252f;
-    padding: 12px;
-    border-radius: var(--border-radius);
-    margin-bottom: 20px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-  }
-
-  .main-nav-btn {
-    padding: 12px 24px;
-    border: none;
-    border-radius: 6px;
-    background: #34495e;
-    color: #fff;
-    font-weight: 700;
-    font-size: 15px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-  }
-
-  .main-nav-btn:hover { background: #4a6278; }
-
-  .main-nav-btn.active {
-    background: var(--primary);
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(0,102,204,0.4);
-  }
-
-  /* Sub-Section Display */
-  .section-container { display: none; }
-  .section-container.active { display: block; }
-
   h1 { 
     text-align: center; 
     color: var(--primary-dark);
@@ -105,12 +69,13 @@
 
   .tab { 
     flex: 1; 
-    min-width: 120px;
-    padding: 12px; 
+    min-width: 110px;
+    padding: 10px 8px; 
     cursor: pointer; 
     text-align: center; 
     background: transparent; 
     font-weight: 600; 
+    font-size: 13.5px;
     border-radius: 6px;
     transition: all 0.25s ease;
   }
@@ -234,6 +199,60 @@
   }
 
   .btn-copy:hover { background: var(--primary); color: white; }
+
+  /* Call SOP Specific Styles */
+  .sop-checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #eef2f6;
+    transition: background 0.15s ease;
+  }
+  .sop-checklist-item:last-child { border-bottom: none; }
+  .sop-checklist-item:hover { background: #f8fafc; }
+  .sop-checklist-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    cursor: pointer;
+    accent-color: var(--normal-color);
+  }
+  .sop-checklist-item.checked {
+    background: #f0fdf4;
+    color: #166534;
+  }
+  .sop-step-num {
+    background: var(--primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    min-width: 24px;
+    text-align: center;
+    margin-top: 2px;
+  }
+  .empathy-line-item {
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .empathy-line-item span {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .empathy-line-item .btn-copy {
+    float: none;
+    margin-top: 0;
+    flex-shrink: 0;
+  }
 
   /* AI Agent Charge Calculator Box */
   .ai-agent-box {
@@ -378,168 +397,6 @@
     font-weight: 600;
   }
 
-  /* MaaS Specific Styles */
-  .maas-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: white;
-    padding: 16px 20px;
-    border-radius: var(--border-radius);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    margin-bottom: 20px;
-  }
-  .maas-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--primary-dark);
-  }
-  .maas-logo-icon {
-    width: 38px;
-    height: 38px;
-    background: var(--primary);
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    font-weight: 900;
-  }
-  .maas-stats {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 20px;
-  }
-  .stat-card {
-    flex: 1;
-    background: white;
-    padding: 15px;
-    border-radius: var(--border-radius);
-    text-align: center;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-  }
-  .stat-num { font-size: 22px; font-weight: 800; color: var(--primary); }
-  .stat-label { font-size: 12px; color: #7f8c8d; text-transform: uppercase; font-weight: 600; }
-
-  .maas-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 16px;
-  }
-
-  .maas-card {
-    background: white;
-    border-radius: var(--border-radius);
-    border: 1px solid #e1e8ed;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .maas-card-title {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-
-  .maas-card-cat {
-    font-size: 10px;
-    text-transform: uppercase;
-    background: #eef6ff;
-    color: var(--primary);
-    padding: 3px 8px;
-    border-radius: 10px;
-    font-weight: 700;
-  }
-
-  .maas-remarks {
-    background: #f8f9fa;
-    padding: 10px;
-    border-radius: 6px;
-    font-size: 12px;
-    margin-top: 10px;
-    border-left: 3px solid var(--primary);
-  }
-
-  .maas-actions { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
-
-  .maas-btn {
-    flex: 1;
-    min-width: 90px;
-    padding: 8px 10px;
-    border: none;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.2s ease;
-  }
-  .btn-call { background: #27ae60; color: white; }
-  .btn-visit { background: #e74c3c; color: white; }
-  .btn-submit-sheet { background: #0066cc; color: white; }
-  .btn-submit-sheet:hover { background: #004c99; }
-
-  /* Case ID & Agent ID Bar */
-  .case-id-bar {
-    display: flex;
-    gap: 12px;
-    background: white;
-    padding: 14px 18px;
-    border-radius: var(--border-radius);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    margin-bottom: 15px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .case-id-bar input {
-    padding: 8px 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 13px;
-    flex: 1;
-    min-width: 180px;
-  }
-
-  /* MaaS Interactive Data Capture Styles */
-  .step-list { list-style: none; padding: 0; margin: 10px 0; }
-  .step-item {
-    background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 6px;
-    padding: 10px; margin-bottom: 10px; transition: all 0.2s ease;
-  }
-  .step-item.completed { border-left: 4px solid var(--normal-color); background: #f0fff4; }
-  .step-item.failed { border-left: 4px solid var(--battery-color); background: #fff5f5; }
-
-  .step-header { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; font-weight: 600; }
-  .step-checkbox { width: 18px; height: 18px; cursor: pointer; margin-top: 2px; }
-
-  .step-controls { display: flex; gap: 8px; margin-top: 8px; align-items: center; }
-  .status-select {
-    padding: 4px 8px; border-radius: 4px; border: 1px solid #ccc; font-size: 12px; font-weight: 600; outline: none;
-  }
-  .remark-input {
-    flex: 1; padding: 5px 8px; border-radius: 4px; border: 1px solid #ccc; font-size: 12px; outline: none;
-  }
-
-  /* Quick Keywords Pill Bar */
-  .keyword-bar-label { font-size: 11px; font-weight: 700; color: #7f8c8d; margin-top: 8px; text-transform: uppercase; }
-  .keyword-container { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-  .tag-pill {
-    background: #eef6ff; color: var(--primary); border: 1px solid #cce4ff;
-    border-radius: 12px; padding: 2px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
-    transition: all 0.15s ease; user-select: none;
-  }
-  .tag-pill:hover { background: var(--primary); color: white; }
-  .tag-pill.selected { background: var(--primary-dark); color: white; border-color: var(--primary-dark); }
-
   /* Toast Popup */
   #toast {
     visibility: hidden;
@@ -572,14 +429,8 @@
 
 <div class="container">
 
-  <!-- Primary Top Level Switcher -->
-  <div class="main-nav">
-    <button class="main-nav-btn active" onclick="switchMainTab('baas', this)">⚡ BaaS Remote Diagnostic</button>
-    <button class="main-nav-btn" onclick="switchMainTab('maas', this)">🛵 MaaS Remote Diagnostic</button>
-  </div>
-
   <!-- ================= BAAS REMOTE DIAGNOSTIC SECTION ================= -->
-  <div id="baas-section" class="section-container active">
+  <div id="baas-section">
     <h1>⚡ BaaS Remote Diagnostic Handbook</h1>
 
     <!-- Sticky Header Tabs -->
@@ -589,9 +440,9 @@
         <div class="tab" onclick="openTab(event,'range')">Battery Less Range</div>
         <div class="tab" onclick="openTab(event,'errors')">Error Codes</div>
         <div class="tab" onclick="openTab(event,'welcome')">Welcome Call Script</div>
-        <div class="tab" onclick="openTab(event,'charges')"> </div>
         <div class="tab" onclick="openTab(event,'baas-mandatory')">Baas-New charges</div>
-        <div class="tab" onclick="openTab(event,'maas-charges-tab')">MaaS Charges</div>
+        <div class="tab" onclick="openTab(event,'fom-mapping')">FOM Mapping</div>
+        <div class="tab" onclick="openTab(event,'call-sop')">Call SOP</div>
         <div class="tab" onclick="openTab(event,'smp')">SMP Plan</div>
       </div>
     </div>
@@ -933,7 +784,7 @@
       </div>
     </div>
 
-    <!-- SERVICE & CONSUMABLE CHARGES -->
+    <!-- SERVICE & CONSUMABLE CHARGES (Legacy hidden container) -->
     <div id="charges" class="tab-content">
       <h2>🛠️ Service & Consumable Charges</h2>
       <p>Detailed breakdown of replacement costs and out-of-tenure service charges.</p>
@@ -1066,6 +917,84 @@
             <td>₹450</td>
             <td>₹450</td>
           </tr>
+          <tr>
+            <td>MCB properly fitted</td>
+            <td>₹50</td>
+            <td>₹50</td>
+            <td>₹50</td>
+          </tr>
+          <tr>
+            <td>MCB Repaired</td>
+            <td>₹50</td>
+            <td>₹50</td>
+            <td>₹50</td>
+          </tr>
+          <tr>
+            <td>MCB Replaced</td>
+            <td>₹100</td>
+            <td>₹100</td>
+            <td>₹100</td>
+          </tr>
+          <tr>
+            <td>Meter Repaired</td>
+            <td>₹50</td>
+            <td>₹50</td>
+            <td>₹50</td>
+          </tr>
+          <tr>
+            <td>No issue found - Battery or Charger</td>
+            <td>₹0</td>
+            <td>₹0</td>
+            <td>₹0</td>
+          </tr>
+          <tr>
+            <td>No issue found - Other issues</td>
+            <td>₹40</td>
+            <td>₹40</td>
+            <td>₹40</td>
+          </tr>
+          <tr>
+            <td>Stolen CAN Wire - New Provided</td>
+            <td>₹100</td>
+            <td>₹100</td>
+            <td>₹100</td>
+          </tr>
+          <tr>
+            <td>Stolen Harness - New Provided</td>
+            <td>₹800</td>
+            <td>₹800</td>
+            <td>₹800</td>
+          </tr>
+          <tr>
+            <td>Stolen MCB - New Provided</td>
+            <td>₹100</td>
+            <td>₹100</td>
+            <td>₹100</td>
+          </tr>
+          <tr>
+            <td>Stolen Meter - New Provided</td>
+            <td>₹500</td>
+            <td>₹500</td>
+            <td>₹500</td>
+          </tr>
+          <tr>
+            <td>Wiring Repaired</td>
+            <td>₹50</td>
+            <td>₹50</td>
+            <td>₹50</td>
+          </tr>
+          <tr>
+            <td>Wiring Replaced</td>
+            <td>₹100</td>
+            <td>₹100</td>
+            <td>₹100</td>
+          </tr>
+          <tr>
+            <td>Stolen BaaS Charger - New Provided</td>
+            <td>₹10,000</td>
+            <td>₹10,000</td>
+            <td>₹10,000</td>
+          </tr>
         </tbody>
       </table>
 
@@ -1083,29 +1012,142 @@
       </div>
     </div>
 
-    <!-- MAAS CHARGES TAB -->
-    <div id="maas-charges-tab" class="tab-content">
-      <h2>🛵 MaaS Spare Parts & Service Charges</h2>
-      <p>Complete list of MaaS spare parts, categories, and service charges.</p>
+    <!-- FOM MAPPING TAB (BEFORE SMP PLAN) -->
+    <div id="fom-mapping" class="tab-content">
+      <h2>🗺️ FOM Zone Mapping Details</h2>
+      <p>Search by Zone ID, City Name, Field Operations Manager (FOM), or Sr. FOM Name.</p>
 
       <div class="toolbar">
-        <input type="text" class="search-box" id="maasChargesSearch" placeholder="Search Part Name (e.g., Throttle, Brake, Cable), Category..." onkeyup="filterMaasCharges()">
+        <input type="text" class="search-box" id="fomSearch" placeholder="Search Zone ID (e.g., BHR01), City (e.g., Patna), FOM, or Sr. FOM..." onkeyup="filterFomMapping()">
       </div>
 
-      <div class="table-summary" id="maasChargesCount">Showing 0 parts</div>
+      <div class="table-summary" id="fomMappingCount">Showing 0 zones</div>
 
-      <table class="styled-table" id="maasChargesTable">
+      <table class="styled-table" id="fomMappingTable">
         <thead>
           <tr>
-            <th>Category</th>
-            <th>Part Name (SKU Name)</th>
-            <th>Service Charge (INR)</th>
+            <th>Zone ID</th>
+            <th>City Name</th>
+            <th>FOM</th>
+            <th>Sr. FOM</th>
           </tr>
         </thead>
-        <tbody id="maasChargesTbody">
+        <tbody id="fomMappingTbody">
           <!-- Populated by JavaScript -->
         </tbody>
       </table>
+    </div>
+
+    <!-- CALL SOP TAB (AFTER FOM MAPPING) -->
+    <div id="call-sop" class="tab-content">
+      <h2>📞 Call SOP – Checklist & Empathy Lines</h2>
+      <p>Standard Operating Procedure for handling customer/driver calls, quality checklist, and ready-to-use empathy scripts.</p>
+
+      <div class="toolbar">
+        <button class="action-btn" onclick="toggleAllCards('#call-sop')">Expand / Collapse All Cards</button>
+        <button class="action-btn" onclick="resetSopChecklist()">🔄 Reset Checklist</button>
+      </div>
+
+      <!-- CALL FLOW CHECKLIST CARD -->
+      <div class="card open">
+        <div class="card-header normal" onclick="toggle(this)">
+          <span class="header-title">📞 Call Flow Checklist (14 Steps)</span>
+          <span class="badge">SOP Checklist</span>
+        </div>
+        <div class="card-content" style="display:block; padding: 8px 18px;">
+          <div id="sop-checklist-container">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- EMPATHY LINES: GENERAL -->
+      <div class="card open">
+        <div class="card-header charger" onclick="toggle(this)">
+          <span class="header-title">🤝 General Empathy Lines</span>
+          <span class="badge">Empathy</span>
+        </div>
+        <div class="card-content" style="display:block;">
+          <div class="empathy-line-item">
+            <span>"Sir, main samajh sakta hoon ki yeh situation aapke liye kaafi asuvidhajank rahi hogi."</span>
+            <button class="btn-copy" onclick="copyEmpathyLine(this)">Copy</button>
+          </div>
+          <div class="empathy-line-item">
+            <span>"Aapko jo experience mila hai, woh definitely expected nahi tha."</span>
+            <button class="btn-copy" onclick="copyEmpathyLine(this)">Copy</button>
+          </div>
+          <div class="empathy-line-item">
+            <span>"Aapka concern bilkul valid hai, aur main isko seriously le raha hoon."</span>
+            <button class="btn-copy" onclick="copyEmpathyLine(this)">Copy</button>
+          </div>
+          <div class="empathy-line-item">
+            <span>"Agar main aapki jagah hota, toh mujhe bhi aisa hi feel hota."</span>
+            <button class="btn-copy" onclick="copyEmpathyLine(this)">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMPATHY LINES: ANGRY CUSTOMER HANDLING -->
+      <div class="card">
+        <div class="card-header battery" onclick="toggle(this)">
+          <span class="header-title">🔥 Angry Customer Handling</span>
+          <span class="badge">De-escalation</span>
+        </div>
+        <div class="card-content">
+          <div class="empathy-line-item">
+            <span>"Main aapki frustration clearly samajh pa raha hoon, aur aap bilkul sahi keh rahe hain."</span>
+            <button class="btn-copy" onclick="copyEmpathyLine(this)">Copy</button>
+          </div>
+          <div class="empathy-line-item">
+            <span>"Aapka gussa justified hai, kyunki aapko timely support nahi mila."</span>
+            <button class="btn-copy" onclick="copyEmpathyLine(this)">Copy</button>
+          </div>
+          <div class="empathy-line-item">
+            <span>"Main yeh ensure karunga ki aapko ab dobara yeh issue face na karna pade."</span>
+            <button class="btn-copy" onclick="copyEmpathyLine(this)">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMPATHY LINES: DELAY / FOLLOW-UP CASES -->
+      <div class="card">
+        <div class="card-header supply" onclick="toggle(this)">
+          <span class="header-title">⏳ Delay / Follow-up Cases</span>
+          <span class="badge">Follow-Up</span>
+        </div>
+        <div class="card-content">
+          <div class="empathy-line-item">
+            <span>"Delay ke liye sincerely Maafi chahta hoon, yeh ideally pehle hi resolve ho jana chahiye tha."</span>
+            <button class="btn-copy" onclick="copyEmpathyLine(this)">Copy</button>
+          </div>
+          <div class="empathy-line-item">
+            <span>"Sir, mai maafi chahta hu ki apko baar baar humse contact krna pdd rha hai."</span>
+            <button class="btn-copy" onclick="copyEmpathyLine(this)">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMPATHY LINES: SERVICE / TECHNICIAN RELATED ISSUE -->
+      <div class="card">
+        <div class="card-header mixed" onclick="toggle(this)">
+          <span class="header-title">🛠️ Service / Technician Related Issue</span>
+          <span class="badge">Escalation</span>
+        </div>
+        <div class="card-content">
+          <div class="empathy-line-item">
+            <span>"Sir, hum bilkull bhi nahi chahte ki humare customers aisi service experience kare. Aap mujhe ek mauka dijiye aur mai apne end se poora try krunga ki apka experience badle."</span>
+            <button class="btn-copy" onclick="copyEmpathyLine(this)">Copy</button>
+          </div>
+          <div class="empathy-line-item">
+            <span>"Sir, mai iss case pr personally follow up krunga, aur track karunga jab tk resolve na ho jaae."</span>
+            <button class="btn-copy" onclick="copyEmpathyLine(this)">Copy</button>
+          </div>
+          <div class="empathy-line-item">
+            <span>"Sir, mai smjh skta hu apko pareshani hui hai aur main isko internally escalate bhi karunga taaki aage se aisa na ho."</span>
+            <button class="btn-copy" onclick="copyEmpathyLine(this)">Copy</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- SMP PLAN -->
@@ -1229,71 +1271,238 @@
 
   </div>
 
-
-  <!-- ================= MAAS REMOTE DIAGNOSTIC SECTION ================= -->
-  <div id="maas-section" class="section-container">
-    
-    <!-- MaaS Top Header Bar -->
-    <div class="maas-header">
-      <div class="maas-logo">
-        <div class="maas-logo-icon">RD</div>
-        <span>MAAS Remote Diagnostic Team Handbook</span>
-      </div>
-      <div style="display: flex; gap: 8px;">
-        <button class="action-btn" onclick="resetMaaSFilters()">🔄 Reset</button>
-      </div>
-    </div>
-
-    <!-- Case ID & Agent ID Capture Bar -->
-    <div class="case-id-bar">
-      <label><b>Case ID:</b></label>
-      <input type="text" id="globalCaseId" placeholder="Enter Case/Ticket ID (e.g., CAS-98412)">
-      <label><b>Agent ID:</b></label>
-      <input type="text" id="globalAgentId" placeholder="Enter Your Agent ID (e.g., AGT-104)">
-    </div>
-
-    <!-- Notice Tip -->
-    <div class="rule">
-      💡 <b>Tip:</b> Direct search using short queries like "meter", "mcb", "brake", "vcu", or "throttle". Tick step checkboxes and click keyword tags to auto-generate system remarks!
-    </div>
-
-    <!-- Stats Panel -->
-    <div class="maas-stats">
-      <div class="stat-card">
-        <div class="stat-num" id="maas-total-issues">0</div>
-        <div class="stat-label">Issues Shown</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num" id="maas-total-checks">0</div>
-        <div class="stat-label">Checks Shown</div>
-      </div>
-    </div>
-
-    <!-- Filter & Search Toolbar -->
-    <div class="toolbar">
-      <input type="text" class="search-box" id="maasSearch" placeholder="Search vehicle issue, category, or symptom..." onkeyup="renderMaaS()">
-    </div>
-
-    <div class="toolbar" id="maas-cat-filters">
-      <!-- Generated via JS -->
-    </div>
-
-    <!-- Issues Grid Container -->
-    <div class="maas-grid" id="maas-grid-container">
-      <!-- Generated via JS -->
-    </div>
-
-  </div>
-
 </div>
 
 <!-- Toast Popup Container -->
 <div id="toast">Copied to clipboard!</div>
 
 <script>
+// ================= FOM MAPPING DATA & RENDERER =================
+const fomMappingData = [
+  { zoneId: "BHR01", city: "Patna", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BHR02", city: "Patna West", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BHR03", city: "Gaya", fom: "Vicky Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BHR04", city: "Muzaffarpur", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BHR05", city: "Bhagalpur", fom: "Vicky Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BHR06", city: "Samastipur", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BHR07", city: "Bihar Shareef", fom: "Vicky Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BHR08", city: "Vaishali", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BLR01", city: "Bengaluru", fom: "R Ramesh", srFom: "Neeraj Saini" },
+  { zoneId: "CHD01", city: "Panchkula", fom: "Sachin Panday", srFom: "Pradeep Kumar" },
+  { zoneId: "CHD02", city: "Chandigarh", fom: "Sachin Panday", srFom: "Pradeep Kumar" },
+  { zoneId: "DNG01", city: "Dwarka Najafgarh", fom: "Sanjay Kumar", srFom: "Mayank Chauhan" },
+  { zoneId: "DNG02", city: "Gurgaon", fom: "Ritesh Mahato", srFom: "Vijay Rana" },
+  { zoneId: "DNG03", city: "Manesar", fom: "Ritesh Mahato", srFom: "Vijay Rana" },
+  { zoneId: "EUP01", city: "Prayagraj", fom: "Vishal Kumar", srFom: "Vijay Mishra" },
+  { zoneId: "EUP02", city: "Varanasi", fom: "Vishal Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "EUP03", city: "Mughalsarai", fom: "Vishal Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "EUP04", city: "Gorakhpur", fom: "Vishal Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "FSD01", city: "Faridabad", fom: "Ritesh Mahato", srFom: "Vijay Rana" },
+  { zoneId: "FSD02", city: "South Delhi", fom: "Dilip Kumar Singh", srFom: "Vijay Rana" },
+  { zoneId: "HYD01", city: "North East Hyderabad", fom: "Neeraj Saini", srFom: "Neeraj Saini" },
+  { zoneId: "HYD02", city: "North East Hyderabad", fom: "Neeraj Saini", srFom: "Neeraj Saini" },
+  { zoneId: "HYD03", city: "North East Hyderabad", fom: "Neeraj Saini", srFom: "Neeraj Saini" },
+  { zoneId: "HYD04", city: "North East Hyderabad", fom: "Neeraj Saini", srFom: "Neeraj Saini" },
+  { zoneId: "JPR01", city: "Jaipur", fom: "Deepak Kumar Bhardwaj", srFom: "Deepak Kumar Bhardwaj" },
+  { zoneId: "LKR01", city: "North Lucknow", fom: "Nikhil Deepak", srFom: "Pradeep Kumar" },
+  { zoneId: "LKR02", city: "South Lucknow", fom: "Nikhil Deepak", srFom: "Pradeep Kumar" },
+  { zoneId: "LKR03", city: "North Kanpur", fom: "Anuj Kumar Rajput", srFom: "Pradeep Kumar" },
+  { zoneId: "LKR04", city: "South Kanpur", fom: "Anuj Kumar Rajput", srFom: "Pradeep Kumar" },
+  { zoneId: "LKR05", city: "Unnao", fom: "Anuj Kumar Rajput", srFom: "Pradeep Kumar" },
+  { zoneId: "LKR06", city: "Sitapur", fom: "Nikhil Deepak", srFom: "Pradeep Kumar" },
+  { zoneId: "LKR07", city: "Bahraich", fom: "Nikhil Deepak", srFom: "Pradeep Kumar" },
+  { zoneId: "LKR08", city: "Barabanki", fom: "Nikhil Deepak", srFom: "Pradeep Kumar" },
+  { zoneId: "LKR09", city: "Ayodhya", fom: "Nikhil Deepak", srFom: "Pradeep Kumar" },
+  { zoneId: "MHR01", city: "Nagpur", fom: "Aman Soni", srFom: "Neeraj Saini" },
+  { zoneId: "MRT01", city: "Meerut", fom: "Shivam Saini", srFom: "Neeraj Saini" },
+  { zoneId: "MRT02", city: "Haridwar", fom: "Shivam Saini", srFom: "Neeraj Saini" },
+  { zoneId: "MRT03", city: "Muzaffarnagar", fom: "Shivam Saini", srFom: "Neeraj Saini" },
+  { zoneId: "MRT04", city: "Modinagar", fom: "Shivam Saini", srFom: "Neeraj Saini" },
+  { zoneId: "MRT05", city: "Hapur", fom: "Shivam Saini", srFom: "Neeraj Saini" },
+  { zoneId: "MRT06", city: "Saharanpur", fom: "Shivam Saini", srFom: "Neeraj Saini" },
+  { zoneId: "MUM01", city: "Central Mumbai", fom: "Saurabh Singh", srFom: "Neeraj Saini" },
+  { zoneId: "MUM02", city: "South Mumbai", fom: "Saurabh Singh", srFom: "Neeraj Saini" },
+  { zoneId: "MUM03", city: "North Mumbai", fom: "Saurabh Singh", srFom: "Neeraj Saini" },
+  { zoneId: "MVA01", city: "Mathura", fom: "Kundan", srFom: "Pradeep Kumar" },
+  { zoneId: "MVA02", city: "Vrindavan", fom: "Kundan", srFom: "Pradeep Kumar" },
+  { zoneId: "MVA03", city: "Govardhan", fom: "Kundan", srFom: "Pradeep Kumar" },
+  { zoneId: "MVA04", city: "Agra", fom: "Punyabrat Behera", srFom: "Pradeep Kumar" },
+  { zoneId: "MVA05", city: "Aligarh", fom: "Punyabrat Behera", srFom: "Pradeep Kumar" },
+  { zoneId: "NMP01", city: "Gwalior", fom: "Rameshwar Singh Jadon", srFom: "Neeraj Saini" },
+  { zoneId: "NMP02", city: "Indore", fom: "Rameshwar Singh Jadon", srFom: "Neeraj Saini" },
+  { zoneId: "NMP03", city: "Bhopal", fom: "Rameshwar Singh Jadon", srFom: "Neeraj Saini" },
+  { zoneId: "NMP04", city: "Jabalpur", fom: "Aman Soni", srFom: "Neeraj Saini" },
+  { zoneId: "NMV01", city: "Mayur Vihar", fom: "Narendra Singh", srFom: "Vijay Rana" },
+  { zoneId: "NMV02", city: "Noida", fom: "Dilip Kumar Singh", srFom: "Vijay Rana" },
+  { zoneId: "NMV03", city: "Greater Noida", fom: "Dilip Kumar Singh", srFom: "Vijay Rana" },
+  { zoneId: "NUP01", city: "Moradabad", fom: "Ankit Kumar Shukla", srFom: "Neeraj Saini" },
+  { zoneId: "NUP02", city: "Bareilly", fom: "Ankit Kumar Shukla", srFom: "Neeraj Saini" },
+  { zoneId: "NWD01", city: "Rohini", fom: "Sanjay Kumar", srFom: "Mayank Chauhan" },
+  { zoneId: "NWD02", city: "Narela", fom: "Sanjay Kumar", srFom: "Mayank Chauhan" },
+  { zoneId: "NWD03", city: "JanVpuri Kirti Nagar", fom: "Sanjay Kumar", srFom: "Mayank Chauhan" },
+  { zoneId: "NWD04", city: "Central Delhi", fom: "Sanjay Kumar", srFom: "Mayank Chauhan" },
+  { zoneId: "NWD05", city: "Jahagirpuri", fom: "Sanjay Kumar", srFom: "Mayank Chauhan" },
+  { zoneId: "PSK01", city: "Sonipat", fom: "Tejas Singh", srFom: "Pradeep Kumar" },
+  { zoneId: "PSK02", city: "Panipat", fom: "Tejas Singh", srFom: "Pradeep Kumar" },
+  { zoneId: "PSK03", city: "Karnal", fom: "Tejas Singh", srFom: "Pradeep Kumar" },
+  { zoneId: "SHG01", city: "Shahdara", fom: "Narendra Singh", srFom: "Vijay Rana" },
+  { zoneId: "SHG02", city: "Anand Vihar", fom: "Narendra Singh", srFom: "Vijay Rana" },
+  { zoneId: "SHG03", city: "Ghaziabad", fom: "Narendra Singh", srFom: "Vijay Rana" },
+  { zoneId: "JHR02", city: "Dhanbad", fom: "Vicky Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "JHR01", city: "Ranchi", fom: "Vicky Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "PUB01", city: "Ludhiana", fom: "Sachin Panday", srFom: "Pradeep Kumar" },
+  { zoneId: "JPR06", city: "Ringus", fom: "Deepak Kumar Bhardwaj", srFom: "Deepak Kumar Bhardwaj" },
+  { zoneId: "EUP05", city: "Deoria", fom: "Vishal Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "LKR10", city: "Lakhimpur", fom: "Nikhil Deepak", srFom: "Pradeep Kumar" },
+  { zoneId: "MRT07", city: "Roorkee", fom: "Shivam Saini", srFom: "Neeraj Saini" },
+  { zoneId: "JPR05", city: "Dausa", fom: "Deepak Kumar Bhardwaj", srFom: "Deepak Kumar Bhardwaj" },
+  { zoneId: "LKR13", city: "Sultanpur", fom: "Nikhil Deepak", srFom: "Pradeep Kumar" },
+  { zoneId: "LKR15", city: "Gonda", fom: "Nikhil Deepak", srFom: "Pradeep Kumar" },
+  { zoneId: "LKR12", city: "Hardoi", fom: "Anuj Kumar Rajput", srFom: "Pradeep Kumar" },
+  { zoneId: "MHR02", city: "-", fom: "Saurabh Singh", srFom: "Neeraj Saini" },
+  { zoneId: "EUP09", city: "Jaunpur", fom: "Vishal Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "LKR14", city: "Fatehpur", fom: "Anuj Kumar Rajput", srFom: "Pradeep Kumar" },
+  { zoneId: "NMP05", city: "Ujjain", fom: "Rameshwar Singh Jadon", srFom: "Neeraj Saini" },
+  { zoneId: "KOL01", city: "Siliguri", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "NUP03", city: "Shahjahanpur", fom: "Ankit Kumar Shukla", srFom: "Neeraj Saini" },
+  { zoneId: "BHR09", city: "Purnia", fom: "Vicky Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "EUP07", city: "Balia", fom: "Vishal Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "NMP06", city: "Morena", fom: "Rameshwar Singh Jadon", srFom: "Neeraj Saini" },
+  { zoneId: "BHR10", city: "Motihari", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "LKR11", city: "Malihabad", fom: "Nikhil Deepak", srFom: "Pradeep Kumar" },
+  { zoneId: "NMP07", city: "Dabra", fom: "Rameshwar Singh Jadon", srFom: "Neeraj Saini" },
+  { zoneId: "EUP10", city: "Azamgarh", fom: "Vishal Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "PSK06", city: "Rohtak", fom: "Tejas Singh", srFom: "Pradeep Kumar" },
+  { zoneId: "PUB02", city: "Amritsar", fom: "Sachin Panday", srFom: "Pradeep Kumar" },
+  { zoneId: "PSK07", city: "Ambala Cantt", fom: "Tejas Singh", srFom: "Pradeep Kumar" },
+  { zoneId: "JPR02", city: "Ajmer", fom: "Deepak Kumar Bhardwaj", srFom: "Deepak Kumar Bhardwaj" },
+  { zoneId: "PUB03", city: "Jalandhar", fom: "Sachin Panday", srFom: "Pradeep Kumar" },
+  { zoneId: "BH019", city: "Test Zone", fom: "Pankaj Dhir Singh", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "SHG04", city: "Dadri", fom: "Narendra Singh", srFom: "Vijay Rana" },
+  { zoneId: "MVA07", city: "Firozabad", fom: "Punyabrat Behera", srFom: "Pradeep Kumar" },
+  { zoneId: "SHG05", city: "Bulandshahr", fom: "Narendra Singh", srFom: "Vijay Rana" },
+  { zoneId: "EUP15", city: "Pratapgarh", fom: "Vishal Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BHR16", city: "Darbhanga", fom: "Vicky Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "EUP11", city: "Ghazipur", fom: "Vishal Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BHR11", city: "Begusarai", fom: "Vicky Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "LKR16", city: "Raebareli", fom: "Anuj Kumar Rajput", srFom: "Pradeep Kumar" },
+  { zoneId: "JPR03", city: "Sikar", fom: "Deepak Kumar Bhardwaj", srFom: "Deepak Kumar Bhardwaj" },
+  { zoneId: "BHR12", city: "Bettiah", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "KOL02", city: "Durgapur", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BHR13", city: "Ara", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BHR14", city: "Chapra", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "EUP011", city: "Ghazipur", fom: "Vishal Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "PSK05", city: "Karnal", fom: "Tejas Singh", srFom: "Pradeep Kumar" },
+  { zoneId: "BHR014", city: "Chapra", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BHR016", city: "Darbhanga", fom: "Vicky Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "LKR016", city: "Raibarelly", fom: "Anuj Kumar Rajput", srFom: "Pradeep Kumar" },
+  { zoneId: "MVA08", city: "Hathras", fom: "Kundan", srFom: "Pradeep Kumar" },
+  { zoneId: "BHR15", city: "Siwan", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "NUP05", city: "PiliBhit", fom: "Ankit Kumar Shukla", srFom: "Neeraj Saini" },
+  { zoneId: "ASM02", city: "Nagaon", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "NUP04", city: "Rampur", fom: "Ankit Kumar Shukla", srFom: "Neeraj Saini" },
+  { zoneId: "BHR17", city: "kaithar", fom: "Vicky Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BHR20", city: "Sitamarhi", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "ASM01", city: "Barpeta", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BHR19", city: "Madhubani", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "EUP12", city: "Mau", fom: "Vishal Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "BHR21", city: "Sharsha", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "JHR03", city: "Dhanbad", fom: "Vicky Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "LKR18", city: "Balrampur", fom: "Nikhil Deepak", srFom: "Pradeep Kumar" },
+  { zoneId: "BHR18", city: "Gopalganj", fom: "Pappu Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "EUP13", city: "Mahrajganj", fom: "Vishal Kumar", srFom: "Pankaj Dhir Singh" },
+  { zoneId: "MRT08", city: "Deharadoon", fom: "Shivam Saini", srFom: "Neeraj Saini" }
+];
 
-// PUBLIC WEB APP URL FOR GOOGLE SHEET LOGGING
-const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwl544hekzgiXqeGDhywa6uP0etJ4kVZFyX57AiAfpi5_bqg9Gcz-hsaS330ihkPpAm/exec";
+function renderFomMapping(query = '') {
+  const tbody = document.getElementById('fomMappingTbody');
+  const countEl = document.getElementById('fomMappingCount');
+  const q = query.toLowerCase().trim();
+
+  const filtered = fomMappingData.filter(item => {
+    return item.zoneId.toLowerCase().includes(q) ||
+           item.city.toLowerCase().includes(q) ||
+           item.fom.toLowerCase().includes(q) ||
+           item.srFom.toLowerCase().includes(q);
+  });
+
+  countEl.innerText = `Showing ${filtered.length} of ${fomMappingData.length} zones`;
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 20px; color: #7f8c8d;">No matching zones or FOMs found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(item => `
+    <tr>
+      <td><b>${item.zoneId}</b></td>
+      <td>${item.city}</td>
+      <td>${item.fom}</td>
+      <td>${item.srFom}</td>
+    </tr>
+  `).join('');
+}
+
+function filterFomMapping() {
+  const q = document.getElementById('fomSearch').value;
+  renderFomMapping(q);
+}
+
+// ================= CALL SOP CHECKLIST DATA & FUNCTIONS =================
+const callSopChecklist = [
+  { step: 1, title: "Call Opening", desc: "Proper greeting do, apna intro do aur call professionally start karo." },
+  { step: 2, title: "Personalized Validation", desc: "Driver/customer ki problem ko samjho aur unka naam use karke acknowledge karo." },
+  { step: 3, title: "Paraphrasing / Probing", desc: "Issue ko repeat karke confirm karo aur sahi questions poochho." },
+  { step: 4, title: "Active Listening / No Interruption", desc: "Beech mein mat bolo, dhyan se suno aur interrupt na karo." },
+  { step: 5, title: "Empathy & Apology", desc: "Situation samajh ke sorry bolo aur concern show karo." },
+  { step: 6, title: "Assurance", desc: "Customer ko confidence do ki issue resolve ho jayega." },
+  { step: 7, title: "Professionalism", desc: "Hamesha polite aur professional tone maintain karo." },
+  { step: 8, title: "Pace / Clarity", desc: "Dheere aur clearly bolo, jaldi ya unclear mat bolo." },
+  { step: 9, title: "Proactive Approach", desc: "Khud se solution suggest karo, wait mat karo." },
+  { step: 10, title: "Correct & Complete Solution", desc: "Proper aur complete solution do, half information mat do." },
+  { step: 11, title: "Hold & Transfer", desc: "Hold/transfer se pehle permission lo aur inform karo." },
+  { step: 12, title: "Avoid Dead Air", desc: "Silence avoid karo, customer ko update dete raho." },
+  { step: 13, title: "IVR Pitch", desc: "Call end se pehle feedback IVR ke baare mein batana na bhoolein." },
+  { step: 14, title: "Further Assistance & Closing", desc: "Pucho aur help chahiye kya, phir politely close karo." }
+];
+
+function renderSopChecklist() {
+  const container = document.getElementById('sop-checklist-container');
+  container.innerHTML = callSopChecklist.map(item => `
+    <div class="sop-checklist-item" id="sop-row-${item.step}">
+      <input type="checkbox" id="sop-chk-${item.step}" onchange="toggleSopRow(${item.step})">
+      <span class="sop-step-num">${item.step}</span>
+      <label for="sop-chk-${item.step}" style="cursor:pointer; flex:1;">
+        <b>${item.title}</b> – ${item.desc}
+      </label>
+    </div>
+  `).join('');
+}
+
+function toggleSopRow(step) {
+  const chk = document.getElementById(`sop-chk-${step}`);
+  const row = document.getElementById(`sop-row-${step}`);
+  if (chk.checked) {
+    row.classList.add('checked');
+  } else {
+    row.classList.remove('checked');
+  }
+}
+
+function resetSopChecklist() {
+  callSopChecklist.forEach(item => {
+    const chk = document.getElementById(`sop-chk-${item.step}`);
+    const row = document.getElementById(`sop-row-${item.step}`);
+    if (chk) chk.checked = false;
+    if (row) row.classList.remove('checked');
+  });
+  showToast("Checklist reset!");
+}
+
+function copyEmpathyLine(btn) {
+  const text = btn.previousElementSibling.innerText.replace(/^"|"$/g, '').trim();
+  copyToClipboard(text);
+}
 
 // ================= AI BAAS MANDATORY CHARGE CALCULATOR ENGINE =================
 let selectedAiPlan = 'rental';
@@ -1321,7 +1530,7 @@ const baasChargeMatrix = {
   charger_rep: {
     label: "Charger Replacement",
     rental: { price: "₹50", visitNote: "Plus visit charge (1st visit of month Free, 2nd visit se ₹50).", pitch: "Sir, BaaS Rental plan mein Charger replacement ka charge ₹50 hai. (Is mahine ki pehli visit free hai, doosri visit se ₹50 visit charge lagega)." },
-    in_tenure: { price: "₹50", visitNote: "Plus visit charge (1st visit of month Free, 2nd visit se ₹50).", pitch: "Sir, aapka plan gadi in tenure me hai hai, isliye Charger replacement ka charge ₹50 lagega. (Is mahine ki pehli visit free hai, doosri visit se ₹50 lagega)." },
+    in_tenure: { price: "₹50", visitNote: "Plus visit charge (1st visit of month Free, 2nd visit se ₹50).", pitch: "Sir, aapka plan gadi in tenure me hai hai, isliye Charger replacement ka charge ₹50 lagega. (Is mahine ki pehli visit free hai, doosri visit se ₹50 visit charge lagega)." },
     out_tenure: { price: "₹150", visitNote: "Plus ₹50 visit charge (Out-of-Tenure me har visit ₹50 hai).", pitch: "Sir, aapka gadi tenure ke bahar hai, isliye Charger replacement ka mandatory charge ₹150 hai, aur saath mein ₹50 visit charge lagega." }
   },
   adapter_dmg: {
@@ -1399,460 +1608,6 @@ function copyAiPitch() {
   const pitchEl = document.getElementById('ai-generated-pitch');
   const text = pitchEl.innerText.replace("🗣️ Rider Explanation Script:", "").trim();
   copyToClipboard(text);
-}
-
-// --- MAAS CHARGES DATA ---
-const maasChargesData = [
-  {"category":"Brake Sensor","skuName":"Brake Sensor Cut-off - E-Oxigen","serviceCharge":30},
-  {"category":"Brake Sensor","skuName":"Brake Sensor Cut-off - E-Sprinto","serviceCharge":30},
-  {"category":"Brake Sensor","skuName":"Brake Sensor Cut-off - Electric-Pe","serviceCharge":30},
-  {"category":"Brake Sensor","skuName":"Brake Sensor Cut-off - Kaikan","serviceCharge":30},
-  {"category":"Brake Sensor","skuName":"Brake Sensor Cut-off - Stella","serviceCharge":30},
-  {"category":"Charger Adapter","skuName":"Vecmocon Charger Adapter","serviceCharge":60},
-  {"category":"Charging Socket","skuName":"Charging Socket - E-Oxigen","serviceCharge":48},
-  {"category":"Charging Socket","skuName":"Charging Socket - E-Sprinto","serviceCharge":48},
-  {"category":"Charging Socket","skuName":"Charging Socket - Electric-Pe","serviceCharge":48},
-  {"category":"Charging Socket","skuName":"Charging Socket - Kaikan","serviceCharge":48},
-  {"category":"Charging Socket","skuName":"Charging Socket - Stella","serviceCharge":48},
-  {"category":"Controller","skuName":"Controller - E-Oxigen","serviceCharge":0},
-  {"category":"Controller","skuName":"Controller - E-Sprinto","serviceCharge":0},
-  {"category":"Controller","skuName":"Controller - Electric-Pe","serviceCharge":0},
-  {"category":"Controller","skuName":"Controller - Kaikan","serviceCharge":0},
-  {"category":"Controller","skuName":"Controller - Stella","serviceCharge":0},
-  {"category":"Cruise Switch","skuName":"Cruise Switch - E-Oxigen","serviceCharge":42},
-  {"category":"Cruise Switch","skuName":"Cruise Switch - E-Sprinto","serviceCharge":42},
-  {"category":"Cruise Switch","skuName":"Cruise Switch - Electric-Pe","serviceCharge":42},
-  {"category":"Cruise Switch","skuName":"Cruise Switch - Kaikan","serviceCharge":42},
-  {"category":"Cruise Switch","skuName":"Cruise Switch - Stella","serviceCharge":42},
-  {"category":"DC-DC Converter","skuName":"DC-DC Converter - E-Oxigen","serviceCharge":180},
-  {"category":"DC-DC Converter","skuName":"DC-DC Converter - E-Sprinto","serviceCharge":180},
-  {"category":"DC-DC Converter","skuName":"DC-DC Converter - Electric-Pe","serviceCharge":180},
-  {"category":"DC-DC Converter","skuName":"DC-DC Converter - Kaikan","serviceCharge":180},
-  {"category":"DC-DC Converter","skuName":"DC-DC Converter - Stella","serviceCharge":180},
-  {"category":"Display Assembly","skuName":"Display Assembly - E-Oxigen","serviceCharge":417},
-  {"category":"Display Assembly","skuName":"Display Assembly - E-Sprinto","serviceCharge":417},
-  {"category":"Display Assembly","skuName":"Display Assembly - Electric-Pe","serviceCharge":417},
-  {"category":"Display Assembly","skuName":"Display Assembly - Kaikan","serviceCharge":417},
-  {"category":"Display Assembly","skuName":"Display Assembly - Stella","serviceCharge":417},
-  {"category":"Draw Bar","skuName":"Draw Bar - E-Oxigen","serviceCharge":600},
-  {"category":"Draw Bar","skuName":"Draw Bar - E-Sprinto","serviceCharge":600},
-  {"category":"Draw Bar","skuName":"Draw Bar - Electric-Pe","serviceCharge":600},
-  {"category":"Draw Bar","skuName":"Draw Bar - Kaikan","serviceCharge":600},
-  {"category":"Draw Bar","skuName":"Draw Bar - Stella","serviceCharge":600},
-  {"category":"DRL Holder","skuName":"DRL Holder - E-Oxigen","serviceCharge":60},
-  {"category":"DRL Holder","skuName":"DRL Holder - E-Sprinto","serviceCharge":60},
-  {"category":"DRL Holder","skuName":"DRL Holder - Electric-Pe","serviceCharge":60},
-  {"category":"DRL Holder","skuName":"DRL Holder - Kaikan","serviceCharge":60},
-  {"category":"DRL Holder","skuName":"DRL Holder - Stella","serviceCharge":60},
-  {"category":"Flasher","skuName":"Flasher","serviceCharge":45},
-  {"category":"General Purpose Relay","skuName":"General Purpose Relay","serviceCharge":75},
-  {"category":"Grip","skuName":"Grip","serviceCharge":60},
-  {"category":"Harness","skuName":"Battery Harness","serviceCharge":550},
-  {"category":"Headlight Assembly","skuName":"Headlight Assembly - E-Oxigen","serviceCharge":901},
-  {"category":"Headlight Assembly","skuName":"Headlight Assembly - E-Sprinto","serviceCharge":901},
-  {"category":"Headlight Assembly","skuName":"Headlight Assembly - Electric-Pe","serviceCharge":901},
-  {"category":"Headlight Assembly","skuName":"Headlight Assembly - Kaikan","serviceCharge":901},
-  {"category":"Headlight Assembly","skuName":"Headlight Assembly - Stella","serviceCharge":901},
-  {"category":"Headlight Bulb","skuName":"Headlight Bulb","serviceCharge":26},
-  {"category":"Headlight Switch","skuName":"Headlight Switch - E-Oxigen","serviceCharge":42},
-  {"category":"Headlight Switch","skuName":"Headlight Switch - E-Sprinto","serviceCharge":42},
-  {"category":"Headlight Switch","skuName":"Headlight Switch - Electric-Pe","serviceCharge":42},
-  {"category":"Headlight Switch","skuName":"Headlight Switch - Kaikan","serviceCharge":42},
-  {"category":"Headlight Switch","skuName":"Headlight Switch - Stella","serviceCharge":42},
-  {"category":"High Low Beam Switch","skuName":"High Low Beam Switch - E-Oxigen","serviceCharge":42},
-  {"category":"High Low Beam Switch","skuName":"High Low Beam Switch - E-Sprinto","serviceCharge":42},
-  {"category":"High Low Beam Switch","skuName":"High Low Beam Switch - Electric-Pe","serviceCharge":42},
-  {"category":"High Low Beam Switch","skuName":"High Low Beam Switch - Kaikan","serviceCharge":42},
-  {"category":"High Low Beam Switch","skuName":"High Low Beam Switch - Stella","serviceCharge":42},
-  {"category":"Horn","skuName":"Horn","serviceCharge":71},
-  {"category":"Horn Switch","skuName":"Horn Switch 2 pin","serviceCharge":42},
-  {"category":"Horn Switch","skuName":"Horn Switch 4 pin","serviceCharge":42},
-  {"category":"Ignition Lock","skuName":"Ignition Lock","serviceCharge":250},
-  {"category":"Indicator Assembly","skuName":"Indicator Assembly LH - E-Oxigen","serviceCharge":432},
-  {"category":"Indicator Assembly","skuName":"Indicator Assembly LH - E-Sprinto","serviceCharge":432},
-  {"category":"Indicator Assembly","skuName":"Indicator Assembly LH - Electric-Pe","serviceCharge":432},
-  {"category":"Indicator Assembly","skuName":"Indicator Assembly LH - Kaikan","serviceCharge":432},
-  {"category":"Indicator Assembly","skuName":"Indicator Assembly LH - Stella","serviceCharge":432},
-  {"category":"Indicator Assembly","skuName":"Indicator Assembly RH - E-Oxigen","serviceCharge":432},
-  {"category":"Indicator Assembly","skuName":"Indicator Assembly RH - E-Sprinto","serviceCharge":432},
-  {"category":"Indicator Assembly","skuName":"Indicator Assembly RH - Electric-Pe","serviceCharge":432},
-  {"category":"Indicator Assembly","skuName":"Indicator Assembly RH - Kaikan","serviceCharge":432},
-  {"category":"Indicator Assembly","skuName":"Indicator Assembly RH - Stella","serviceCharge":432},
-  {"category":"Indicator Buzzer","skuName":"Indicator Buzzer","serviceCharge":103},
-  {"category":"Indicator Holder Set","skuName":"Indicator Holder Set - E-Oxigen","serviceCharge":80},
-  {"category":"Indicator Holder Set","skuName":"Indicator Holder Set - E-Sprinto","serviceCharge":80},
-  {"category":"Indicator Holder Set","skuName":"Indicator Holder Set - Electric-Pe","serviceCharge":80},
-  {"category":"Indicator Holder Set","skuName":"Indicator Holder Set - Kaikan","serviceCharge":80},
-  {"category":"Indicator Holder Set","skuName":"Indicator Holder Set - Stella","serviceCharge":80},
-  {"category":"Indicator Switch","skuName":"Indicator Switch","serviceCharge":32},
-  {"category":"MCB","skuName":"MCB","serviceCharge":119},
-  {"category":"Meter","skuName":"SOC Meter","serviceCharge":200},
-  {"category":"Motor","skuName":"Motor - E-Oxigen","serviceCharge":0},
-  {"category":"Motor","skuName":"Motor - E-Sprinto","serviceCharge":0},
-  {"category":"Motor","skuName":"Motor - Electric-Pe","serviceCharge":0},
-  {"category":"Motor","skuName":"Motor - Kaikan","serviceCharge":0},
-  {"category":"Motor","skuName":"Motor - Stella","serviceCharge":0},
-  {"category":"Motor Cover","skuName":"Motor Cover - E-Oxigen","serviceCharge":150},
-  {"category":"Motor Cover","skuName":"Motor Cover - E-Sprinto","serviceCharge":150},
-  {"category":"Motor Cover","skuName":"Motor Cover - Electric-Pe","serviceCharge":150},
-  {"category":"Motor Cover","skuName":"Motor Cover - Kaikan","serviceCharge":150},
-  {"category":"Motor Cover","skuName":"Motor Cover - Stella","serviceCharge":150},
-  {"category":"Motor Hall Sensor","skuName":"Motor Hall Sensor - E-Oxigen","serviceCharge":0},
-  {"category":"Motor Hall Sensor","skuName":"Motor Hall Sensor - E-Sprinto","serviceCharge":0},
-  {"category":"Motor Hall Sensor","skuName":"Motor Hall Sensor - Electric-Pe","serviceCharge":0},
-  {"category":"Motor Hall Sensor","skuName":"Motor Hall Sensor - Kaikan","serviceCharge":0},
-  {"category":"Motor Hall Sensor","skuName":"Motor Hall Sensor - Stella","serviceCharge":0},
-  {"category":"Motor Wire Assembly","skuName":"Motor Wire Assembly","serviceCharge":0},
-  {"category":"MTR","skuName":"Can Volt Meters For Rickshaws","serviceCharge":160},
-  {"category":"Reflector","skuName":"Rectangular Reflector - E-Oxigen","serviceCharge":26},
-  {"category":"Reflector","skuName":"Rectangular Reflector - E-Sprinto","serviceCharge":26},
-  {"category":"Reflector","skuName":"Rectangular Reflector - Electric-Pe","serviceCharge":26},
-  {"category":"Reflector","skuName":"Rectangular Reflector - Kaikan","serviceCharge":26},
-  {"category":"Reflector","skuName":"Rectangular Reflector - Stella","serviceCharge":26},
-  {"category":"Reflector","skuName":"Round Reflector - E-Oxigen","serviceCharge":52},
-  {"category":"Reflector","skuName":"Round Reflector - E-Sprinto","serviceCharge":52},
-  {"category":"Reflector","skuName":"Round Reflector - Electric-Pe","serviceCharge":52},
-  {"category":"Reflector","skuName":"Round Reflector - Kaikan","serviceCharge":52},
-  {"category":"Reflector","skuName":"Round Reflector - Stella","serviceCharge":52},
-  {"category":"Soldering Paste","skuName":"Soldering Paste","serviceCharge":10},
-  {"category":"Soldering Wire","skuName":"Soldering Wire","serviceCharge":30},
-  {"category":"Speedometer","skuName":"Speedometer - E-Oxigen","serviceCharge":417},
-  {"category":"Speedometer","skuName":"Speedometer - E-Sprinto","serviceCharge":417},
-  {"category":"Speedometer","skuName":"Speedometer - Electric-Pe","serviceCharge":417},
-  {"category":"Speedometer","skuName":"Speedometer - Kaikan","serviceCharge":417},
-  {"category":"Speedometer","skuName":"Speedometer - Stella","serviceCharge":417},
-  {"category":"Tail Light Assembly","skuName":"Tail Light Assembly - E-Oxigen","serviceCharge":514},
-  {"category":"Tail Light Assembly","skuName":"Tail Light Assembly - E-Sprinto","serviceCharge":514},
-  {"category":"Tail Light Assembly","skuName":"Tail Light Assembly - Electric-Pe","serviceCharge":514},
-  {"category":"Tail Light Assembly","skuName":"Tail Light Assembly - Kaikan","serviceCharge":514},
-  {"category":"Tail Light Assembly","skuName":"Tail Light Assembly - Stella","serviceCharge":514},
-  {"category":"Tail Light Bulb","skuName":"Tail Light Bulb","serviceCharge":81},
-  {"category":"Tail Light Holder","skuName":"Tail Light Holder","serviceCharge":80},
-  {"category":"Throttle","skuName":"Throttle 3+2+2 Pins","serviceCharge":107},
-  {"category":"Throttle","skuName":"Throttle 3+3+2 Pins","serviceCharge":107},
-  {"category":"USB","skuName":"USB - E-Oxigen","serviceCharge":30},
-  {"category":"USB","skuName":"USB - E-Sprinto","serviceCharge":30},
-  {"category":"USB","skuName":"USB - Electric-Pe","serviceCharge":30},
-  {"category":"USB","skuName":"USB - Kaikan","serviceCharge":30},
-  {"category":"USB","skuName":"USB - Stella","serviceCharge":30},
-  {"category":"Wire Harness","skuName":"Wire Harness - E-Oxigen","serviceCharge":1000},
-  {"category":"Wire Harness","skuName":"Wire Harness - E-Sprinto","serviceCharge":1000},
-  {"category":"Wire Harness","skuName":"Wire Harness - Electric-Pe","serviceCharge":1000},
-  {"category":"Wire Harness","skuName":"Wire Harness - Kaikan","serviceCharge":1000},
-  {"category":"Wire Harness","skuName":"Wire Harness - Stella","serviceCharge":1000},
-  {"category":"Battery Clamp","skuName":"Battery Clamp - E-Oxigen","serviceCharge":32},
-  {"category":"Battery Clamp","skuName":"Battery Clamp - E-Sprinto","serviceCharge":32},
-  {"category":"Battery Clamp","skuName":"Battery Clamp - Electric-Pe","serviceCharge":32},
-  {"category":"Battery Clamp","skuName":"Battery Clamp - Kaikan","serviceCharge":32},
-  {"category":"Battery Clamp","skuName":"Battery Clamp - Stella","serviceCharge":32},
-  {"category":"Bearings","skuName":"Bearing 5062","serviceCharge":27},
-  {"category":"Bearings","skuName":"Bearing 6004","serviceCharge":27},
-  {"category":"Bearings","skuName":"Bearing 6201","serviceCharge":27},
-  {"category":"Bearings","skuName":"Bearing 6204","serviceCharge":27},
-  {"category":"Bearings","skuName":"Bearing 6401","serviceCharge":27},
-  {"category":"Bearings","skuName":"Motor Bearing","serviceCharge":27},
-  {"category":"Bearings","skuName":"Wheel Bearing Front","serviceCharge":27},
-  {"category":"Brake Hose Pipe","skuName":"Brake Hose Pipe","serviceCharge":70},
-  {"category":"Brake Liner","skuName":"Brake Liner - E-Oxigen","serviceCharge":70},
-  {"category":"Brake Liner","skuName":"Brake Liner - E-Sprinto","serviceCharge":70},
-  {"category":"Brake Liner","skuName":"Brake Liner - Electric-Pe","serviceCharge":70},
-  {"category":"Brake Liner","skuName":"Brake Liner - Kaikan","serviceCharge":70},
-  {"category":"Brake Liner","skuName":"Brake Liner - Stella","serviceCharge":70},
-  {"category":"Brake Oil","skuName":"Brake Oil","serviceCharge":35},
-  {"category":"Brake Pad","skuName":"Brake Pad","serviceCharge":38},
-  {"category":"Brake Shoe","skuName":"Brake Shoe","serviceCharge":45},
-  {"category":"Caliper Pump Kit","skuName":"Caliper Pump Kit - E-Oxigen","serviceCharge":297},
-  {"category":"Caliper Pump Kit","skuName":"Caliper Pump Kit - E-Sprinto","serviceCharge":297},
-  {"category":"Caliper Pump Kit","skuName":"Caliper Pump Kit - Electric-Pe","serviceCharge":297},
-  {"category":"Caliper Pump Kit","skuName":"Caliper Pump Kit - Kaikan","serviceCharge":297},
-  {"category":"Caliper Pump Kit","skuName":"Caliper Pump Kit - Stella","serviceCharge":297},
-  {"category":"Cone Set","skuName":"Cone Set","serviceCharge":165},
-  {"category":"Disc Pad","skuName":"Disc Pad","serviceCharge":38},
-  {"category":"Disc Pump","skuName":"Disc Pump","serviceCharge":220},
-  {"category":"Fasteners","skuName":"Flange Bolt 10*30","serviceCharge":15},
-  {"category":"Fasteners","skuName":"Flange Bolt M10*40 G 8.8","serviceCharge":9},
-  {"category":"Fasteners","skuName":"Front Wheel LH Spacer M12*23","serviceCharge":68},
-  {"category":"Fasteners","skuName":"Pan Head Screw M4*20","serviceCharge":10},
-  {"category":"Frame and Chassis","skuName":"Steel Guard SL-6/DL-4","serviceCharge":650},
-  {"category":"Front Brake Lever","skuName":"Front Brake Lever","serviceCharge":131},
-  {"category":"Front Disc Caliper","skuName":"Front Disc Caliper","serviceCharge":1749},
-  {"category":"Front Disc Plate","skuName":"Front Disc Plate - E-Oxigen","serviceCharge":594},
-  {"category":"Front Disc Plate","skuName":"Front Disc Plate - E-Sprinto","serviceCharge":594},
-  {"category":"Front Disc Plate","skuName":"Front Disc Plate - Electric-Pe","serviceCharge":594},
-  {"category":"Front Disc Plate","skuName":"Front Disc Plate - Kaikan","serviceCharge":594},
-  {"category":"Front Disc Plate","skuName":"Front Disc Plate - Stella","serviceCharge":594},
-  {"category":"Front Fork","skuName":"Front Fork 27mm","serviceCharge":2298},
-  {"category":"Front Fork","skuName":"Front Fork 30mm","serviceCharge":2298},
-  {"category":"Front Rim","skuName":"Front Rim 10 inch","serviceCharge":1158},
-  {"category":"Front Rim","skuName":"Front Rim 12 inch","serviceCharge":1158},
-  {"category":"Front Shocker","skuName":"Front Shocker 25mm LHS","serviceCharge":750},
-  {"category":"Front Shocker","skuName":"Front Shocker 25mm RHS","serviceCharge":750},
-  {"category":"Front Shocker","skuName":"Front Shocker 27mm LHS","serviceCharge":750},
-  {"category":"Front Shocker","skuName":"Front Shocker 27mm RHS","serviceCharge":750},
-  {"category":"Front Shocker","skuName":"Front Shocker 30mm LHS","serviceCharge":750},
-  {"category":"Front Shocker","skuName":"Front Shocker 30mm RHS","serviceCharge":750},
-  {"category":"Front Wheel Mounting Axle","skuName":"Front Wheel Mounting Axle M12*235","serviceCharge":107},
-  {"category":"Handle Bar T","skuName":"Handle Bar T-Stem 27mm","serviceCharge":230},
-  {"category":"Handle Bar T","skuName":"Handle Bar T-Stem 30mm","serviceCharge":230},
-  {"category":"Lever Set","skuName":"Lever Set - E-Oxigen","serviceCharge":75},
-  {"category":"Lever Set","skuName":"Lever Set - E-Sprinto","serviceCharge":75},
-  {"category":"Lever Set","skuName":"Lever Set - Electric-Pe","serviceCharge":75},
-  {"category":"Lever Set","skuName":"Lever Set - Kaikan","serviceCharge":75},
-  {"category":"Lever Set","skuName":"Lever Set - Stella","serviceCharge":75},
-  {"category":"Luggage Box","skuName":"Luggage Box - E-Oxigen","serviceCharge":483},
-  {"category":"Luggage Box","skuName":"Luggage Box - E-Sprinto","serviceCharge":483},
-  {"category":"Luggage Box","skuName":"Luggage Box - Electric-Pe","serviceCharge":483},
-  {"category":"Luggage Box","skuName":"Luggage Box - Kaikan","serviceCharge":483},
-  {"category":"Luggage Box","skuName":"Luggage Box - Stella","serviceCharge":483},
-  {"category":"Master Brake Cylinder","skuName":"Master Brake Cylinder","serviceCharge":290},
-  {"category":"Motor Drum","skuName":"Motor Drum - E-Oxigen","serviceCharge":0},
-  {"category":"Motor Drum","skuName":"Motor Drum - E-Sprinto","serviceCharge":0},
-  {"category":"Motor Drum","skuName":"Motor Drum - Electric-Pe","serviceCharge":0},
-  {"category":"Motor Drum","skuName":"Motor Drum - Kaikan","serviceCharge":0},
-  {"category":"Motor Drum","skuName":"Motor Drum - Stella","serviceCharge":0},
-  {"category":"Rear Brake Drum Assembly","skuName":"Rear Brake Drum Assembly - E-Oxigen","serviceCharge":396},
-  {"category":"Rear Brake Drum Assembly","skuName":"Rear Brake Drum Assembly - E-Sprinto","serviceCharge":396},
-  {"category":"Rear Brake Drum Assembly","skuName":"Rear Brake Drum Assembly - Electric-Pe","serviceCharge":396},
-  {"category":"Rear Brake Drum Assembly","skuName":"Rear Brake Drum Assembly - Kaikan","serviceCharge":396},
-  {"category":"Rear Brake Drum Assembly","skuName":"Rear Brake Drum Assembly - Stella","serviceCharge":396},
-  {"category":"Rear Brake Lever","skuName":"Rear Brake Lever","serviceCharge":194},
-  {"category":"Rear Brake Wire","skuName":"Rear Brake Wire","serviceCharge":60},
-  {"category":"Rear Carrier","skuName":"Rear Carrier - E-Oxigen","serviceCharge":514},
-  {"category":"Rear Carrier","skuName":"Rear Carrier - E-Sprinto","serviceCharge":514},
-  {"category":"Rear Carrier","skuName":"Rear Carrier - Electric-Pe","serviceCharge":514},
-  {"category":"Rear Carrier","skuName":"Rear Carrier - Kaikan","serviceCharge":514},
-  {"category":"Rear Carrier","skuName":"Rear Carrier - Stella","serviceCharge":514},
-  {"category":"Rear Shocker","skuName":"Rear Shocker 12 inch","serviceCharge":444},
-  {"category":"Rear Shocker","skuName":"Rear Shocker 13 inch","serviceCharge":444},
-  {"category":"Rear Wheel Mounting Axle","skuName":"Rear Wheel Mounting Axle M12*225","serviceCharge":103},
-  {"category":"Retraction Clip","skuName":"Retraction Clip","serviceCharge":35},
-  {"category":"Seat Assembly","skuName":"Seat Assembly - E-Oxigen","serviceCharge":982},
-  {"category":"Seat Assembly","skuName":"Seat Assembly - E-Sprinto","serviceCharge":982},
-  {"category":"Seat Assembly","skuName":"Seat Assembly - Electric-Pe","serviceCharge":982},
-  {"category":"Seat Assembly","skuName":"Seat Assembly - Kaikan","serviceCharge":982},
-  {"category":"Seat Assembly","skuName":"Seat Assembly - Stella","serviceCharge":982},
-  {"category":"Seat Latch","skuName":"Seat Latch","serviceCharge":97},
-  {"category":"Seat Lock Cable","skuName":"Seat Lock Cable - E-Oxigen","serviceCharge":89},
-  {"category":"Seat Lock Cable","skuName":"Seat Lock Cable - E-Sprinto","serviceCharge":89},
-  {"category":"Seat Lock Cable","skuName":"Seat Lock Cable - Electric-Pe","serviceCharge":89},
-  {"category":"Seat Lock Cable","skuName":"Seat Lock Cable - Kaikan","serviceCharge":89},
-  {"category":"Seat Lock Cable","skuName":"Seat Lock Cable - Stella","serviceCharge":89},
-  {"category":"Stand","skuName":"Main Stand","serviceCharge":240},
-  {"category":"Stand","skuName":"Main Stand Spring","serviceCharge":22},
-  {"category":"Stand","skuName":"Side Stand","serviceCharge":60},
-  {"category":"Stand","skuName":"Side Stand Spring","serviceCharge":12},
-  {"category":"Steering","skuName":"Handle T","serviceCharge":230},
-  {"category":"Swing Arm","skuName":"Swing Arm - E-Oxigen","serviceCharge":586},
-  {"category":"Swing Arm","skuName":"Swing Arm - E-Sprinto","serviceCharge":586},
-  {"category":"Swing Arm","skuName":"Swing Arm - Electric-Pe","serviceCharge":586},
-  {"category":"Swing Arm","skuName":"Swing Arm - Kaikan","serviceCharge":586},
-  {"category":"Swing Arm","skuName":"Swing Arm - Stella","serviceCharge":586},
-  {"category":"Tubeless Tyre Valve","skuName":"Tubeless Tyre Valve 10 inch","serviceCharge":120},
-  {"category":"Tubeless Tyre Valve","skuName":"Tubeless Tyre Valve 12 inch","serviceCharge":120},
-  {"category":"Tyre","skuName":"Tyre 3*10","serviceCharge":850},
-  {"category":"Tyre","skuName":"Tyre 3*12","serviceCharge":850},
-  {"category":"Battery Box Cover","skuName":"Battery Box Cover - E-Oxigen","serviceCharge":95},
-  {"category":"Battery Box Cover","skuName":"Battery Box Cover - E-Sprinto","serviceCharge":95},
-  {"category":"Battery Box Cover","skuName":"Battery Box Cover - Electric-Pe","serviceCharge":95},
-  {"category":"Battery Box Cover","skuName":"Battery Box Cover - Kaikan","serviceCharge":95},
-  {"category":"Battery Box Cover","skuName":"Battery Box Cover - Stella","serviceCharge":95},
-  {"category":"Body Centre Cover Front","skuName":"Body Centre Cover Front - E-Oxigen","serviceCharge":192},
-  {"category":"Body Centre Cover Front","skuName":"Body Centre Cover Front - E-Sprinto","serviceCharge":192},
-  {"category":"Body Centre Cover Front","skuName":"Body Centre Cover Front - Electric-Pe","serviceCharge":192},
-  {"category":"Body Centre Cover Front","skuName":"Body Centre Cover Front - Kaikan","serviceCharge":192},
-  {"category":"Body Centre Cover Front","skuName":"Body Centre Cover Front - Stella","serviceCharge":192},
-  {"category":"Body Centre Cover Rear","skuName":"Body Centre Cover Rear","serviceCharge":154},
-  {"category":"Body Cover","skuName":"Body Cover LH - E-Oxigen","serviceCharge":486},
-  {"category":"Body Cover","skuName":"Body Cover LH - E-Sprinto","serviceCharge":486},
-  {"category":"Body Cover","skuName":"Body Cover LH - Electric-Pe","serviceCharge":486},
-  {"category":"Body Cover","skuName":"Body Cover LH - Kaikan","serviceCharge":486},
-  {"category":"Body Cover","skuName":"Body Cover LH - Stella","serviceCharge":486},
-  {"category":"Body Cover","skuName":"Body Cover RH - E-Oxigen","serviceCharge":486},
-  {"category":"Body Cover","skuName":"Body Cover RH - E-Sprinto","serviceCharge":486},
-  {"category":"Body Cover","skuName":"Body Cover RH - Electric-Pe","serviceCharge":486},
-  {"category":"Body Cover","skuName":"Body Cover RH - Kaikan","serviceCharge":486},
-  {"category":"Body Cover","skuName":"Body Cover RH - Stella","serviceCharge":486},
-  {"category":"Cable Tie","skuName":"Cable Tie - E-Oxigen","serviceCharge":2},
-  {"category":"Cable Tie","skuName":"Cable Tie - E-Sprinto","serviceCharge":2},
-  {"category":"Cable Tie","skuName":"Cable Tie - Electric-Pe","serviceCharge":2},
-  {"category":"Cable Tie","skuName":"Cable Tie - Kaikan","serviceCharge":2},
-  {"category":"Cable Tie","skuName":"Cable Tie - Stella","serviceCharge":2},
-  {"category":"Floor Board","skuName":"Floor Board - E-Oxigen","serviceCharge":486},
-  {"category":"Floor Board","skuName":"Floor Board - E-Sprinto","serviceCharge":486},
-  {"category":"Floor Board","skuName":"Floor Board - Electric-Pe","serviceCharge":486},
-  {"category":"Floor Board","skuName":"Floor Board - Kaikan","serviceCharge":486},
-  {"category":"Floor Board","skuName":"Floor Board - Stella","serviceCharge":486},
-  {"category":"Floor Board","skuName":"Floor Board Center Cover","serviceCharge":54},
-  {"category":"Floor Mat","skuName":"Floor Mat - E-Oxigen","serviceCharge":171},
-  {"category":"Floor Mat","skuName":"Floor Mat - E-Sprinto","serviceCharge":171},
-  {"category":"Floor Mat","skuName":"Floor Mat - Electric-Pe","serviceCharge":171},
-  {"category":"Floor Mat","skuName":"Floor Mat - Kaikan","serviceCharge":171},
-  {"category":"Floor Mat","skuName":"Floor Mat - Stella","serviceCharge":171},
-  {"category":"Foot Rest","skuName":"Foot Rest - E-Oxigen","serviceCharge":384},
-  {"category":"Foot Rest","skuName":"Foot Rest - E-Sprinto","serviceCharge":384},
-  {"category":"Foot Rest","skuName":"Foot Rest - Electric-Pe","serviceCharge":384},
-  {"category":"Foot Rest","skuName":"Foot Rest - Kaikan","serviceCharge":384},
-  {"category":"Foot Rest","skuName":"Foot Rest - Stella","serviceCharge":384},
-  {"category":"Front Centre Cover","skuName":"Front Centre Cover - E-Oxigen","serviceCharge":254},
-  {"category":"Front Centre Cover","skuName":"Front Centre Cover - E-Sprinto","serviceCharge":254},
-  {"category":"Front Centre Cover","skuName":"Front Centre Cover - Electric-Pe","serviceCharge":254},
-  {"category":"Front Centre Cover","skuName":"Front Centre Cover - Kaikan","serviceCharge":254},
-  {"category":"Front Centre Cover","skuName":"Front Centre Cover - Stella","serviceCharge":254},
-  {"category":"Front Fender","skuName":"Front Fender - E-Oxigen","serviceCharge":340},
-  {"category":"Front Fender","skuName":"Front Fender - E-Sprinto","serviceCharge":340},
-  {"category":"Front Fender","skuName":"Front Fender - Electric-Pe","serviceCharge":340},
-  {"category":"Front Fender","skuName":"Front Fender - Kaikan","serviceCharge":340},
-  {"category":"Front Fender","skuName":"Front Fender - Stella","serviceCharge":340},
-  {"category":"Front Fender","skuName":"Front Inner Fender","serviceCharge":155},
-  {"category":"Front Visor","skuName":"Front Visor - E-Oxigen","serviceCharge":417},
-  {"category":"Front Visor","skuName":"Front Visor - E-Sprinto","serviceCharge":417},
-  {"category":"Front Visor","skuName":"Front Visor - Electric-Pe","serviceCharge":417},
-  {"category":"Front Visor","skuName":"Front Visor - Kaikan","serviceCharge":417},
-  {"category":"Front Visor","skuName":"Front Visor - Stella","serviceCharge":417},
-  {"category":"Handle Bar Cover","skuName":"Handle Bar Cover - E-Oxigen","serviceCharge":43},
-  {"category":"Handle Bar Cover","skuName":"Handle Bar Cover - E-Sprinto","serviceCharge":43},
-  {"category":"Handle Bar Cover","skuName":"Handle Bar Cover - Electric-Pe","serviceCharge":43},
-  {"category":"Handle Bar Cover","skuName":"Handle Bar Cover - Kaikan","serviceCharge":43},
-  {"category":"Handle Bar Cover","skuName":"Handle Bar Cover - Stella","serviceCharge":43},
-  {"category":"Handle Bar Cover Air Mesh","skuName":"Handle Bar Cover Air Mesh - E-Oxigen","serviceCharge":43},
-  {"category":"Handle Bar Cover Air Mesh","skuName":"Handle Bar Cover Air Mesh - E-Sprinto","serviceCharge":43},
-  {"category":"Handle Bar Cover Air Mesh","skuName":"Handle Bar Cover Air Mesh - Electric-Pe","serviceCharge":43},
-  {"category":"Handle Bar Cover Air Mesh","skuName":"Handle Bar Cover Air Mesh - Kaikan","serviceCharge":43},
-  {"category":"Handle Bar Cover Air Mesh","skuName":"Handle Bar Cover Air Mesh - Stella","serviceCharge":43},
-  {"category":"Headlight Cover","skuName":"Headlight Cover - E-Oxigen","serviceCharge":737},
-  {"category":"Headlight Cover","skuName":"Headlight Cover - E-Sprinto","serviceCharge":737},
-  {"category":"Headlight Cover","skuName":"Headlight Cover - Electric-Pe","serviceCharge":737},
-  {"category":"Headlight Cover","skuName":"Headlight Cover - Kaikan","serviceCharge":737},
-  {"category":"Headlight Cover","skuName":"Headlight Cover - Stella","serviceCharge":737},
-  {"category":"Headlight Decoration Air Mesh","skuName":"Headlight Decoration Air Mesh - E-Oxigen","serviceCharge":57},
-  {"category":"Headlight Decoration Air Mesh","skuName":"Headlight Decoration Air Mesh - E-Sprinto","serviceCharge":57},
-  {"category":"Headlight Decoration Air Mesh","skuName":"Headlight Decoration Air Mesh - Electric-Pe","serviceCharge":57},
-  {"category":"Headlight Decoration Air Mesh","skuName":"Headlight Decoration Air Mesh - Kaikan","serviceCharge":57},
-  {"category":"Headlight Decoration Air Mesh","skuName":"Headlight Decoration Air Mesh - Stella","serviceCharge":57},
-  {"category":"Headlight Glass","skuName":"Headlight Glass","serviceCharge":168},
-  {"category":"Indicator Cover","skuName":"Indicator Cover - E-Oxigen","serviceCharge":302},
-  {"category":"Indicator Cover","skuName":"Indicator Cover - E-Sprinto","serviceCharge":302},
-  {"category":"Indicator Cover","skuName":"Indicator Cover - Electric-Pe","serviceCharge":302},
-  {"category":"Indicator Cover","skuName":"Indicator Cover - Kaikan","serviceCharge":302},
-  {"category":"Indicator Cover","skuName":"Indicator Cover - Stella","serviceCharge":302},
-  {"category":"Nozzle","skuName":"Nozzle Front","serviceCharge":28},
-  {"category":"Nozzle","skuName":"Nozzle Rear","serviceCharge":37},
-  {"category":"Rear Fender","skuName":"Rear Fender - E-Oxigen","serviceCharge":103},
-  {"category":"Rear Fender","skuName":"Rear Fender - E-Sprinto","serviceCharge":103},
-  {"category":"Rear Fender","skuName":"Rear Fender - Electric-Pe","serviceCharge":103},
-  {"category":"Rear Fender","skuName":"Rear Fender - Kaikan","serviceCharge":103},
-  {"category":"Rear Fender","skuName":"Rear Fender - Stella","serviceCharge":103},
-  {"category":"Rear Hand Rest","skuName":"Rear Hand Rest - E-Oxigen","serviceCharge":450},
-  {"category":"Rear Hand Rest","skuName":"Rear Hand Rest - E-Sprinto","serviceCharge":450},
-  {"category":"Rear Hand Rest","skuName":"Rear Hand Rest - Electric-Pe","serviceCharge":450},
-  {"category":"Rear Hand Rest","skuName":"Rear Hand Rest - Kaikan","serviceCharge":450},
-  {"category":"Rear Hand Rest","skuName":"Rear Hand Rest - Stella","serviceCharge":450},
-  {"category":"Rear Lower Fender","skuName":"Rear Lower Fender - E-Oxigen","serviceCharge":103},
-  {"category":"Rear Lower Fender","skuName":"Rear Lower Fender - E-Sprinto","serviceCharge":103},
-  {"category":"Rear Lower Fender","skuName":"Rear Lower Fender - Electric-Pe","serviceCharge":103},
-  {"category":"Rear Lower Fender","skuName":"Rear Lower Fender - Kaikan","serviceCharge":103},
-  {"category":"Rear Lower Fender","skuName":"Rear Lower Fender - Stella","serviceCharge":103},
-  {"category":"Rear View Mirror","skuName":"Rear View Mirror","serviceCharge":89},
-  {"category":"Seat Cover","skuName":"Seat Cover","serviceCharge":250},
-  {"category":"Side Panel","skuName":"Side Panel LH - E-Oxigen","serviceCharge":714},
-  {"category":"Side Panel","skuName":"Side Panel LH - E-Sprinto","serviceCharge":714},
-  {"category":"Side Panel","skuName":"Side Panel LH - Electric-Pe","serviceCharge":714},
-  {"category":"Side Panel","skuName":"Side Panel LH - Kaikan","serviceCharge":714},
-  {"category":"Side Panel","skuName":"Side Panel LH - Stella","serviceCharge":714},
-  {"category":"Side Panel","skuName":"Side Panel RH - E-Oxigen","serviceCharge":714},
-  {"category":"Side Panel","skuName":"Side Panel RH - E-Sprinto","serviceCharge":714},
-  {"category":"Side Panel","skuName":"Side Panel RH - Electric-Pe","serviceCharge":714},
-  {"category":"Side Panel","skuName":"Side Panel RH - Kaikan","serviceCharge":714},
-  {"category":"Side Panel","skuName":"Side Panel RH - Stella","serviceCharge":714},
-  {"category":"Side Rail","skuName":"Side Rail LH - E-Oxigen","serviceCharge":238},
-  {"category":"Side Rail","skuName":"Side Rail LH - E-Sprinto","serviceCharge":238},
-  {"category":"Side Rail","skuName":"Side Rail LH - Electric-Pe","serviceCharge":238},
-  {"category":"Side Rail","skuName":"Side Rail LH - Kaikan","serviceCharge":238},
-  {"category":"Side Rail","skuName":"Side Rail LH - Stella","serviceCharge":238},
-  {"category":"Side Rail","skuName":"Side Rail RH - E-Oxigen","serviceCharge":238},
-  {"category":"Side Rail","skuName":"Side Rail RH - E-Sprinto","serviceCharge":238},
-  {"category":"Side Rail","skuName":"Side Rail RH - Electric-Pe","serviceCharge":238},
-  {"category":"Side Rail","skuName":"Side Rail RH - Kaikan","serviceCharge":238},
-  {"category":"Side Rail","skuName":"Side Rail RH - Stella","serviceCharge":238},
-  {"category":"Speedometer Cover","skuName":"Speedometer Cover - E-Oxigen","serviceCharge":216},
-  {"category":"Speedometer Cover","skuName":"Speedometer Cover - E-Sprinto","serviceCharge":216},
-  {"category":"Speedometer Cover","skuName":"Speedometer Cover - Electric-Pe","serviceCharge":216},
-  {"category":"Speedometer Cover","skuName":"Speedometer Cover - Kaikan","serviceCharge":216},
-  {"category":"Speedometer Cover","skuName":"Speedometer Cover - Stella","serviceCharge":216},
-  {"category":"Stainless Bumper","skuName":"Stainless Bumper - E-Oxigen","serviceCharge":150},
-  {"category":"Stainless Bumper","skuName":"Stainless Bumper - E-Sprinto","serviceCharge":150},
-  {"category":"Stainless Bumper","skuName":"Stainless Bumper - Electric-Pe","serviceCharge":150},
-  {"category":"Stainless Bumper","skuName":"Stainless Bumper - Kaikan","serviceCharge":150},
-  {"category":"Stainless Bumper","skuName":"Stainless Bumper - Stella","serviceCharge":150},
-  {"category":"Swing Arm","skuName":"Swing Arm Cover","serviceCharge":262},
-  {"category":"Tail Light Upper Cover","skuName":"Tail Light Upper Cover - E-Sprinto","serviceCharge":200},
-  {"category":"Tool Box","skuName":"Tool Box - E-Oxigen","serviceCharge":594},
-  {"category":"Tool Box","skuName":"Tool Box - E-Sprinto","serviceCharge":594},
-  {"category":"Tool Box","skuName":"Tool Box - Electric-Pe","serviceCharge":594},
-  {"category":"Tool Box","skuName":"Tool Box - Kaikan","serviceCharge":594},
-  {"category":"Tool Box","skuName":"Tool Box - Stella","serviceCharge":594},
-  {"category":"Under Cover","skuName":"Under Cover - E-Oxigen","serviceCharge":189},
-  {"category":"Under Cover","skuName":"Under Cover - E-Sprinto","serviceCharge":189},
-  {"category":"Under Cover","skuName":"Under Cover - Electric-Pe","serviceCharge":189},
-  {"category":"Under Cover","skuName":"Under Cover - Kaikan","serviceCharge":189},
-  {"category":"Under Cover","skuName":"Under Cover - Stella","serviceCharge":189},
-  {"category":"VIN Cover","skuName":"VIN Cover","serviceCharge":26},
-  {"category":"Wheel Cover","skuName":"Wheel Cover LH - E-Oxigen","serviceCharge":130},
-  {"category":"Wheel Cover","skuName":"Wheel Cover LH - E-Sprinto","serviceCharge":130},
-  {"category":"Wheel Cover","skuName":"Wheel Cover LH - Electric-Pe","serviceCharge":130},
-  {"category":"Wheel Cover","skuName":"Wheel Cover LH - Kaikan","serviceCharge":130},
-  {"category":"Wheel Cover","skuName":"Wheel Cover LH - Stella","serviceCharge":130},
-  {"category":"Wheel Cover","skuName":"Wheel Cover RH - E-Oxigen","serviceCharge":130},
-  {"category":"Wheel Cover","skuName":"Wheel Cover RH - E-Sprinto","serviceCharge":130},
-  {"category":"Wheel Cover","skuName":"Wheel Cover RH - Electric-Pe","serviceCharge":130},
-  {"category":"Wheel Cover","skuName":"Wheel Cover RH - Kaikan","serviceCharge":130},
-  {"category":"Wheel Cover","skuName":"Wheel Cover RH - Stella","serviceCharge":130}
-];
-
-function renderMaasCharges(query = '') {
-  const tbody = document.getElementById('maasChargesTbody');
-  const countEl = document.getElementById('maasChargesCount');
-  const q = query.toLowerCase().trim();
-
-  const filtered = maasChargesData.filter(item => {
-    return item.skuName.toLowerCase().includes(q) || 
-           item.category.toLowerCase().includes(q) ||
-           String(item.serviceCharge).includes(q);
-  });
-
-  countEl.innerText = `Showing ${filtered.length} of ${maasChargesData.length} parts`;
-
-  if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding: 20px; color: #7f8c8d;">No matching parts found.</td></tr>`;
-    return;
-  }
-
-  tbody.innerHTML = filtered.map(item => `
-    <tr>
-      <td>${item.category}</td>
-      <td>${item.skuName}</td>
-      <td>₹${item.serviceCharge}</td>
-    </tr>
-  `).join('');
-}
-
-function filterMaasCharges() {
-  const q = document.getElementById('maasChargesSearch').value;
-  renderMaasCharges(q);
-}
-
-// --- MAIN TAB SWITCHING ---
-function switchMainTab(tabName, btn) {
-  document.querySelectorAll('.main-nav-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-
-  document.querySelectorAll('.section-container').forEach(sec => sec.classList.remove('active'));
-  if (tabName === 'baas') {
-    document.getElementById('baas-section').classList.add('active');
-  } else {
-    document.getElementById('maas-section').classList.add('active');
-    renderMaaS();
-  }
 }
 
 // --- BAAS TAB SWITCHING ---
@@ -1962,346 +1717,9 @@ function showToast(msg) {
   setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 2500);
 }
 
-// ================= MAAS INTERACTIVE DIAGNOSTIC DATA & ENGINE =================
-
-const maasData = [
-  {
-    id: "starting_dead",
-    title: "Vehicle Not Starting (Key ON, No Display / Dead)",
-    category: "Starting",
-    steps: [
-      "Check MCB status in utility box (ensure turned ON).",
-      "Check Ignition key switch and wire harness connection.",
-      "Mosfet Is Off and turned ON",
-      "Took swap and resolved the issue"
-    ],
-    callRemark: "Guide driver to reset MCB & check battery connections. Vehicle turned ON successfully over call.",
-    visitRemark: "Key ON display dead. MCB & connections verified by driver. Issue unresolved; technician visit requested."
-  },
-  {
-    id: "throttle_issue",
-    title: "Jam/ Vehicle Not Moving",
-    category: "Controls",
-    steps: [
-      "Verify Brake Switch sensor status (if brake is pressed/stuck, motor disables).",
-      "Hit front disc and started working",
-      "Inspect Throttle (Accelerator) wiring connector for looseness or damage.",
-      "Took SWAP of the vehicle and staretd working"
-    ],
-    callRemark: "Guided driver to release brake lever & toggle mode switch. Throttle responsiveness restored.",
-    visitRemark: "Vehicle power ON but no throttle movement. Brake cut-off & throttle plug checked. Technician visit created."
-  },
-  {
-    id: "meter_blank",
-    title: "Meter Console / Speedometer Disconnected or Blank",
-    category: "Electrical",
-    steps: [
-      "Resolved by Hide button press",
-      "Perform hard restart via MCB toggle.",
-      "Check CAN communication wiring from to Meter."
-    ],
-    callRemark: "Meter display reset performed by re-plugging coupler & MCB cycle. Display restored.",
-    visitRemark: "Meter blank/glitching. Couplers checked by driver. Technician assigned for cluster/harness check."
-  },
-  {
-    id: "brake_jam",
-    title: "Brake Jam / Vehicle Heavy Driving",
-    category: "Brakes",
-    steps: [
-      "Tighten the rear brake and resolved the issue",
-      "Hit on front disc brake and resolved",
-      "Nut AND bolt CHECK"
-    ],
-    callRemark: "Adjusted brake cable play over guidance. Wheels rotating freely now.",
-    visitRemark: "Brake dragging/jammed physically. Requires mechanic intervention for shoe/caliper overhaul."
-  },
-  {
-    id: "motor_jerking",
-    title: "Motor Jerking / Abnormal Noise during Movement",
-    category: "Movement",
-    steps: [
-      "Resolved by Checking bolts if it is loose or not",
-      "Cleaned disc and noise resolved",
-      "Verify tyre pressure and rim alignment."
-    ],
-    callRemark: "Loose coupler re-plugged on controller side. Jerking resolved.",
-    visitRemark: "Motor jerking under load. Hall sensor/Phase wiring suspected. Escalated for physical visit."
-  },
-  {
-    id: "low_range",
-    title: "Battery Level Dropping Fast / Low Range",
-    category: "Battery",
-    steps: [
-      "Swaped the battery and resolved the issue",
-      "Check tyre pressure (recommended 40-45 PSI).",
-      "Confirm load capacity (overloading decreases range significantly).",
-      "Ensure full charging (100% FC) is performed."
-    ],
-    callRemark: "Explained range variables & verified tyre pressure/load. Driver advised to monitor for 2 days.",
-    visitRemark: "Severe range drop reported (<30km on full SOC). Escalated for battery health test visit."
-  },
-  {
-    id: "lights_horn_dead",
-    title: "Headlight / Indicator / Horn Not Working",
-    category: "Electrical",
-    steps: [
-      "if there is any contact of water then guided to use after sometime",
-      "Inspect respective switch contacts on handlebar.",
-      "MCB check OFF/On and resolved the issue"
-    ],
-    callRemark: "Replaced blown 12V auxiliary fuse over guide. Lights and horn functioning.",
-    visitRemark: "12V system partial/full failure. DC-DC converter or harness fault. Assigned field visit."
-  }
-];
-
-const recommendedKeywords = {
-  "Starting": ["MCB_TRIPPED", "KEY_SWITCH_LOOSE", "DC_DC_DEAD", "AUX_FUSE_BLOWN", "BATTERY_DRAINED", "SOC_CRITICAL"],
-  "Controls": ["BRAKE_SENSOR_STUCK", "MODE_SWITCH_FAULT", "THROTTLE_PIN_LOOSE", "SIDE_STAND_ACTIVE", "WIRE_CUT"],
-  "Electrical": ["COUPLER_DISCONNECTED", "CAN_COMM_ERROR", "CLUSTER_BLANK", "HARNESS_CORRODED", "12V_LINE_FAULT"],
-  "Brakes": ["BRAKE_CABLE_JAMMED", "SHOE_WEAR_HIGH", "REGEN_SWITCH_STUCK", "CALIPER_DRAGGING"],
-  "Movement": ["PHASE_WIRE_LOOSE", "HALL_SENSOR_FAULT", "MOTOR_BEARING_NOISE", "TIRE_PRESSURE_LOW"],
-  "Battery": ["RANGE_DROP_SEVERE", "TIRE_PSI_LOW", "OVERLOADED", "FC_NOT_COMPLETED"]
-};
-
-const activeTags = {};
-let activeMaasCat = "All";
-
-function getMaaSFilterCategories() {
-  let cats = ["All"];
-  maasData.forEach(item => {
-    if (!cats.includes(item.category)) cats.push(item.category);
-  });
-  return cats;
-}
-
-function renderMaaSCategories() {
-  let container = document.getElementById('maas-cat-filters');
-  let categories = getMaaSFilterCategories();
-  
-  container.innerHTML = categories.map(cat => `
-    <button class="filter-btn ${cat === activeMaasCat ? 'active' : ''}" onclick="filterMaaSCat('${cat}', this)">${cat}</button>
-  `).join('');
-}
-
-function filterMaaSCat(cat, btn) {
-  activeMaasCat = cat;
-  document.querySelectorAll('#maas-cat-filters .filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderMaaS();
-}
-
-function renderMaaS() {
-  renderMaaSCategories();
-  let query = document.getElementById('maasSearch').value.toLowerCase();
-  let container = document.getElementById('maas-grid-container');
-
-  let filtered = maasData.filter(item => {
-    let matchesSearch = item.title.toLowerCase().includes(query) || 
-                          item.category.toLowerCase().includes(query) ||
-                          item.steps.some(s => s.toLowerCase().includes(query));
-    let matchesCat = (activeMaasCat === "All") || (item.category === activeMaasCat);
-    return matchesSearch && matchesCat;
-  });
-
-  document.getElementById('maas-total-issues').innerText = filtered.length;
-  document.getElementById('maas-total-checks').innerText = filtered.reduce((acc, curr) => acc + curr.steps.length, 0);
-
-  if (filtered.length === 0) {
-    container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #7f8c8d;">No matching MaaS diagnostics found.</div>`;
-    return;
-  }
-
-  container.innerHTML = filtered.map((item) => {
-    const keywords = recommendedKeywords[item.category] || ["OTHER_ISSUE"];
-    const cardId = item.id;
-
-    return `
-      <div class="maas-card">
-        <div>
-          <div class="maas-card-title">
-            <span>${item.title}</span>
-            <span class="maas-card-cat">${item.category}</span>
-          </div>
-
-          <ul class="step-list">
-            ${item.steps.map((step, sIdx) => `
-              <li class="step-item" id="step-box-${cardId}-${sIdx}">
-                <div class="step-header">
-                  <input type="checkbox" class="step-checkbox" id="check-${cardId}-${sIdx}" onchange="updateStepState('${cardId}',${sIdx})">
-                  <label for="check-${cardId}-${sIdx}">${step}</label>
-                </div>
-                <div class="step-controls">
-                  <select class="status-select" id="status-${cardId}-${sIdx}" onchange="updateStepState('${cardId}',${sIdx})">
-                    <option value="Passed">Passed</option>
-                    <option value="Failed">Failed</option>
-                    <option value="Skipped">Skipped</option>
-                  </select>
-                  <input type="text" class="remark-input" id="note-${cardId}-${sIdx}" placeholder="Step note..." oninput="generateSystemRemark('${cardId}')">
-                </div>
-              </li>
-            `).join('')}
-          </ul>
-
-          <div class="keyword-bar-label">Recommended Keywords:</div>
-          <div class="keyword-container">
-            ${keywords.map(kw => `
-              <span class="tag-pill" onclick="toggleKeywordTag('${cardId}', '${kw}', this)">+ ${kw}</span>
-            `).join('')}
-          </div>
-        </div>
-
-        <div>
-          <div class="maas-remarks" id="output-${cardId}">
-            <b>Generated Remark:</b> Perform diagnostic steps above to auto-compile ticket remark.
-          </div>
-          <div class="maas-actions">
-            <button class="maas-btn btn-call" onclick="copyCompiledRemark('${cardId}', 'Call Resolved', '${escapeQuotes(item.callRemark)}')">Resolved on Call</button>
-            <button class="maas-btn btn-visit" onclick="copyCompiledRemark('${cardId}', 'Escalated Visit', '${escapeQuotes(item.visitRemark)}')">Visit Required</button>
-            <button class="maas-btn btn-submit-sheet" onclick="submitToGoogleSheet('${cardId}')">📊 Submit Sheet</button>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function toggleKeywordTag(cardId, keyword, pillElement) {
-  if (!activeTags[cardId]) activeTags[cardId] = new Set();
-  
-  if (activeTags[cardId].has(keyword)) {
-    activeTags[cardId].delete(keyword);
-    pillElement.classList.remove('selected');
-    pillElement.innerText = `+ ${keyword}`;
-  } else {
-    activeTags[cardId].add(keyword);
-    pillElement.classList.add('selected');
-    pillElement.innerText = `✓ ${keyword}`;
-  }
-  generateSystemRemark(cardId);
-}
-
-function updateStepState(cardId, stepIdx) {
-  const isChecked = document.getElementById(`check-${cardId}-${stepIdx}`).checked;
-  const status = document.getElementById(`status-${cardId}-${stepIdx}`).value;
-  const stepBox = document.getElementById(`step-box-${cardId}-${stepIdx}`);
-
-  stepBox.classList.remove('completed', 'failed');
-  if (isChecked) {
-    if (status === 'Failed') stepBox.classList.add('failed');
-    else stepBox.classList.add('completed');
-  }
-  generateSystemRemark(cardId);
-}
-
-function generateSystemRemark(cardId) {
-  const item = maasData.find(x => x.id === cardId);
-  if (!item) return;
-
-  const checkedSteps = [];
-  let hasFailure = false;
-
-  item.steps.forEach((_, sIdx) => {
-    const isChecked = document.getElementById(`check-${cardId}-${sIdx}`)?.checked;
-    const status = document.getElementById(`status-${cardId}-${sIdx}`)?.value;
-    const note = document.getElementById(`note-${cardId}-${sIdx}`)?.value.trim();
-
-    if (isChecked) {
-      if (status === 'Failed') hasFailure = true;
-      checkedSteps.push(`Step ${sIdx + 1} (${status}${note ? `: ${note}` : ''})`);
-    }
-  });
-
-  const tags = activeTags[cardId] ? Array.from(activeTags[cardId]) : [];
-  const tagString = tags.length > 0 ? ` [Tags: ${tags.join(', ')}]` : '';
-
-  let summaryText = "";
-  if (checkedSteps.length === 0) {
-    summaryText = "<b>Generated Remark:</b> Perform diagnostic steps above to auto-compile ticket remark.";
-  } else {
-    const statusLabel = hasFailure ? "ISSUES DETECTED - ESCALATE" : "DIAGNOSTICS PASSED";
-    summaryText = `<b>Generated Remark (${statusLabel}):</b> Checked: ${checkedSteps.join('; ')}.${tagString}`;
-  }
-
-  document.getElementById(`output-${cardId}`).innerHTML = summaryText;
-}
-
-function copyCompiledRemark(cardId, statusType, fallbackRemark) {
-  const outputEl = document.getElementById(`output-${cardId}`);
-  let compiledText = outputEl.innerText.replace("Generated Remark:", "").trim();
-
-  if (compiledText.includes("Perform diagnostic steps above")) {
-    compiledText = fallbackRemark;
-  }
-
-  const finalCopy = `[${statusType.toUpperCase()}] ${compiledText}`;
-  copyToClipboard(finalCopy);
-}
-
-function submitToGoogleSheet(cardId) {
-  const caseId = document.getElementById('globalCaseId').value.trim();
-  const agentId = document.getElementById('globalAgentId').value.trim();
-
-  if (!caseId) {
-    alert("Please enter a Case ID before submitting!");
-    document.getElementById('globalCaseId').focus();
-    return;
-  }
-
-  const item = maasData.find(x => x.id === cardId);
-  if (!item) return;
-
-  const checkedSteps = [];
-  let hasFailure = false;
-
-  item.steps.forEach((stepText, sIdx) => {
-    const isChecked = document.getElementById(`check-${cardId}-${sIdx}`)?.checked;
-    const status = document.getElementById(`status-${cardId}-${sIdx}`)?.value || 'Passed';
-    const note = document.getElementById(`note-${cardId}-${sIdx}`)?.value.trim() || '';
-
-    if (isChecked) {
-      if (status === 'Failed') hasFailure = true;
-      checkedSteps.push(`Step ${sIdx + 1} (${stepText.split('(')[0].trim()}): ${status}${note ? ` [Note: ${note}]` : ''}`);
-    }
-  });
-
-  const tags = activeTags[cardId] ? Array.from(activeTags[cardId]).join(', ') : 'None';
-  const actionStatus = hasFailure ? "Escalated Visit" : (checkedSteps.length > 0 ? "Resolved on Call" : "No Steps Checked");
-  const capturedStepsString = checkedSteps.length > 0 ? checkedSteps.join(' | ') : 'No steps selected';
-
-  // Construct URL Parameters for robust CORS-free execution
-  const params = new URLSearchParams({
-    caseId: caseId,
-    agentId: agentId,
-    issueTitle: item.title,
-    category: item.category,
-    checkedSteps: capturedStepsString,
-    keywordTags: tags,
-    actionStatus: actionStatus
-  });
-
-  showToast("Submitting data to Google Sheet...");
-
-  fetch(`${GOOGLE_SHEET_WEB_APP_URL}?${params.toString()}`, {
-    method: "GET",
-    mode: "no-cors"
-  })
-  .then(() => showToast("✅ Successfully recorded in Google Sheet!"))
-  .catch(() => showToast("❌ Failed to submit to Google Sheet!"));
-}
-
-function escapeQuotes(str) {
-  return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
-}
-
-function resetMaaSFilters() {
-  document.getElementById('maasSearch').value = '';
-  activeMaasCat = 'All';
-  renderMaaS();
-}
-
 window.onload = function() {
-  renderMaaS();
-  renderMaasCharges();
+  renderFomMapping();
+  renderSopChecklist();
   updateAiChargeAssistant();
 };
 </script>
